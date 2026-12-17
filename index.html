@@ -148,7 +148,7 @@
 
     .timeline { display: flex; flex-direction: column; gap: 12px; }
     .step {
-      display: grid; grid-template-columns: 54px 1fr; gap: 10px;
+      display: grid; grid-template-columns: 56px 1fr; gap: 10px;
       align-items: start;
       padding-top: 12px;
       border-top: 1px solid var(--line);
@@ -329,20 +329,20 @@
       </div>
       <p class="card-lead">点击当晚实际天气，直接决定去哪看、不花冤枉钱。</p>
       <div class="weather-grid">
-        <button class="w-btn active" data-w="sat">
-          <span class="w-ico">✨</span>
-          <strong>周六小樽清透</strong>
-          <span>缆车正常运营</span>
-        </button>
-        <button class="w-btn" data-w="canal">
+        <button class="w-btn active" data-w="canal">
           <span class="w-ico">🏮</span>
-          <strong>周六云低风大</strong>
-          <span>留运河看蓝灯</span>
+          <strong>周六默认 · 运河</strong>
+          <span>逛完回札幌吃晚饭</span>
+        </button>
+        <button class="w-btn" data-w="sat">
+          <span class="w-ico">✨</span>
+          <strong>周六天清 · 天狗山</strong>
+          <span>缆车在开才换</span>
         </button>
         <button class="w-btn" data-w="wind">
           <span class="w-ico">🏙️</span>
           <strong>札幌视野不错</strong>
-          <span>室内暖气看全城</span>
+          <span>T38 室内看全城</span>
         </button>
         <button class="w-btn" data-w="snow">
           <span class="w-ico">🌨️</span>
@@ -361,14 +361,14 @@
           <div class="step-time">路线</div>
           <div class="step-body">
             <h4>札幌站 → 大丸 → 地下步行空间 → 三越 → 狸小路</h4>
-            <p>Forza 就在地下通道 19/21 号口旁，逛帕菲、相机、古着、AOAO 全在室内/拱廊。</p>
+            <p>Forza 在地下通道 24 号出口步行约 2 分钟处，逛帕菲、相机、古着、AOAO 全在室内/拱廊。</p>
           </div>
         </div>
         <div class="step">
-          <div class="step-time">备选</div>
+          <div class="step-time">下午</div>
           <div class="step-body">
             <h4>免费 SCARTS 索尼《OPTICAL DRIFT》展</h4>
-            <p>不想买 AOAO 门票时的优质室内替代，就在大通附近。</p>
+            <p>19:00 闭馆，适合安排在下午顺路看，就在大通附近。</p>
           </div>
         </div>
       </div>
@@ -380,29 +380,29 @@
     <div class="card card-pad">
       <div class="card-head">
         <h2 class="card-title">1/21 去程 & 1/25 返程</h2>
-        <span class="tag amber">07:30 截载</span>
+        <span class="tag amber">07:30 截载线</span>
       </div>
-      <p class="card-lead">香港航空 HX690（08:30 起飞 · T2 Q 区），目标提前 3 小时抵港，托运须 07:30 前办完。</p>
+      <p class="card-lead">香港航空 HX690（08:30 起飞 · T2 Q 区托运），07:30 是截载死线而非到达目标。</p>
       <div class="timeline">
         <div class="step">
-          <div class="step-time">03:45</div>
+          <div class="step-time">凌晨</div>
           <div class="step-body">
-            <h4>宝安打车 → 04:45 永东直通车（广银大厦）</h4>
-            <p>最晚 04:00 出门（沙井/福永 03:40）；提前 48h 办网上值机。</p>
+            <h4>深圳打车到皇岗 → 永东直通车赴港</h4>
+            <p>按订单确认广银大厦上车点、发车与预计到达时间；提前 48h 办网上值机（07:00 前截止）。</p>
           </div>
         </div>
         <div class="step">
           <div class="step-time">08:30</div>
           <div class="step-body">
-            <h4>HX690 HKG T2 → 14:20 新千岁（58A / 58C）</h4>
-            <p>落地搭 JR 快速 Airport 到札幌（1,230 日元/人，约 37 分）。</p>
+            <h4>HX690 香港 T2 → 14:20 新千岁</h4>
+            <p>落地单买 JR 快速 Airport 到札幌（1,230 日元/人，约 37 分）。</p>
           </div>
         </div>
         <div class="step">
           <div class="step-time">1/25</div>
           <div class="step-body">
             <h4>10:30 退房 → 15:20 HX691 → 20:40 HKG T1</h4>
-            <p>12:20 前到新千岁先值机托运，再逛国内线吃拉面；返深永东按落地选班（22:00 候选，午夜后选 1/26）。</p>
+            <p>12:20 前到新千岁先值机托运，再逛国内线吃拉面；返深永东按落地+取行李选班（22:00 候选，午夜后日期选 1/26）。</p>
           </div>
         </div>
       </div>
@@ -411,9 +411,9 @@
     <div class="card card-pad">
       <div class="card-head">
         <h2 class="card-title">Hotel Forza Sapporo Station</h2>
-        <span class="tag green">已锁 ¥4,229</span>
+        <span class="tag green">已锁 ¥4,228</span>
       </div>
-      <p class="card-lead">FORZA Twin 25㎡（2×120cm 双床 · 三分离卫浴 · 不含早），入住 14:00 / 退房 11:00。到店另付宿泊税 2,400 日元。</p>
+      <p class="card-lead">FORZA Twin 25㎡（2×120cm 双床 · 三分离卫浴 · 不含早），位于札幌站地下通道 24 号出口步行约 2 分钟处。入住 14:00 / 退房 11:00，到店另付宿泊税 2,400 日元。</p>
       <div class="actions">
         <a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Hotel+Forza+Sapporo+Station">Google 地图</a>
         <button class="btn soft" onclick="showDriver('ホテルフォルツァ札幌駅前','北海道札幌市中央区北3条西2丁目1-1')">出示给司机</button>
@@ -431,12 +431,12 @@
     <div class="card card-pad">
       <div class="card-head">
         <h2 class="card-title">双人总预算</h2>
-        <span class="tag">不含 AA</span>
+        <span class="tag">双人合计 · 不含购物</span>
       </div>
       <div class="budget-hero">
         <div class="b-box">
           <span>已支付（机票+酒店）</span>
-          <strong>¥10,645</strong>
+          <strong>¥10,644</strong>
         </div>
         <div class="b-box">
           <span>预计总计（含10%机动）</span>
@@ -445,20 +445,21 @@
       </div>
       <div>
         <div class="b-row"><span>往返机票（港航含23kg托运）</span><strong>¥6,416</strong></div>
-        <div class="b-row"><span>Forza 25㎡ 双床 4晚</span><strong>¥4,229</strong></div>
+        <div class="b-row"><span>Forza 25㎡ 双床 4晚</span><strong>¥4,228</strong></div>
         <div class="b-row"><span>酒店宿泊税（到店付 2,400 JPY）</span><span>¥99</span></div>
-        <div class="b-row"><span>JR（机场/美瑛旭川/小樽）+ 巴士</span><span>¥1,750</span></div>
+        <div class="b-row"><span>日本交通（1/21机场单买+1/22–25 JR四日券+巴士）</span><span>¥1,350</span></div>
+        <div class="b-row"><span>深港跨境交通（往返永东巴士+打车）</span><span>¥400</span></div>
         <div class="b-row"><span>5天双人餐饮 & 帕菲甜品</span><span>¥3,200</span></div>
-        <div class="b-row"><span>旧邮船 / 天狗山或AOAO门票</span><span>¥506</span></div>
+        <div class="b-row"><span>旧邮船 / 天狗山或AOAO门票</span><span>¥507</span></div>
         <div class="b-row"><span>基础小计</span><strong>¥16,200</strong></div>
       </div>
-      <p style="margin:10px 0 0;font-size:12px;color:var(--muted);">* 未扣除离港退税潜在返还（HKD 400 ≈ ¥341），不含古着/相机购物。</p>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--muted);">* 不含古着/相机/伴手礼购物，未扣除香港离境税潜在退税（HKD 400 ≈ ¥341）。</p>
     </div>
 
     <div class="card card-pad">
       <div class="card-head">
         <h2 class="card-title">行前 & 冬季清单</h2>
-        <span id="chk-count" class="tag green">0 / 8</span>
+        <span id="chk-count" class="tag green">0 / 9</span>
       </div>
       <div class="progress-wrap">
         <div class="progress-bar"><div id="chk-fill" class="progress-fill"></div></div>
@@ -500,9 +501,9 @@ const DAYS_BASE = {
     title: '抵达札幌 · 轻装入冬',
     lead: '凌晨早起赶机辛苦，落地直奔酒店歇脚，晚上吃碗汤咖喱或拉面早睡。',
     steps: [
-      ['04:45', '永东大巴赴港 → 08:30 HX690', '提前 3 小时到香港机场 T2，07:30 截载，务必提前网上值机。'],
-      ['14:20', '落地新千岁 → JR 快速 Airport', '单程 1,230 日元/人，约 37 分直达札幌站。'],
-      ['16:30', 'Forza 25㎡ 入住歇脚', '走地下通道直达，大堂有免费热咖啡/热巧。'],
+      ['凌晨', '皇岗接永东赴港 → 08:30 HX690', '按订单确认广银大厦上车点与预计到达时间；T2 Q 区托运，07:30 是截载死线。'],
+      ['14:20', '落地新千岁 → 单买 JR 快速 Airport', '1,230 日元/人，约 37 分直达札幌站（四日券从次日再用）。'],
+      ['16:30', 'Forza 25㎡ 办理入住', '地下通道 24 号出口步行约 2 分钟，大堂有免费热咖啡/热巧。'],
       ['18:30', '晚餐：汤咖喱或味噌拉面', '第一晚不排景点，吃饱早点休息蓄力。']
     ],
     map: 'https://www.google.com/maps/search/?api=1&query=Hotel+Forza+Sapporo+Station',
@@ -513,66 +514,68 @@ const DAYS_BASE = {
     img: './assets/shirahige.jpg',
     badge: '白须瀑布 + 旭川晚饭',
     title: '美瑛白须瀑布 · 旭川酱油拉面',
-    lead: '09:00 稳妥出发，在旭川留足 68 分钟换乘；只看白须瀑布不硬塞青池，回程顺吃梅光轩。',
+    lead: '09:00 稳妥出发，旭川留足 68 分钟换乘；只看白须瀑布不硬塞青池，回程顺吃梅光轩。',
     steps: [
       ['09:00', '札幌 → 10:25 旭川 → 11:33 富良野线', '留足 68 分钟防雪天晚点：准点就出旭川站南口看雪买咖啡，12:07 到美瑛。'],
-      ['12:15', '美瑛站附近午饭 · 排队搭 13:45 巴士', '早点去站牌排队防满载，14:11 抵白金温泉，走蓝河桥看白须瀑布与蓝色美瑛川。'],
-      ['15:46', '回程巴士 → 约 16:14 到美瑛站', '顺接 16:28 JR（17:01 到旭川）；巴士慢了别跑，坐 17:39 → 18:19。'],
-      ['17:15', '旭川梅光轩酱油拉面 + 站前灯饰', '吃完逛平和通步行街，搭 19:00 → 20:25 特急回札幌（慢一班选 20:00 → 21:25）。']
+      ['12:15', '美瑛午饭 · 早排队搭 13:45 巴士', '公交不预约、防满载早点排，14:11 抵白金温泉，走蓝河桥看白须瀑布与蓝色美瑛川。'],
+      ['15:46', '回程巴士 → 预计 16:14 到美瑛（两条线）', '顺利接 16:28 JR（17:01 到旭川），吃完晚饭搭 19:00 → 20:25 回札幌。'],
+      ['备选', '若巴士晚点别跑 → 接 17:39 JR', '18:19 到旭川，吃梅光轩酱油拉面 + 逛站前灯饰后搭 20:00 → 21:25 回札幌。']
     ],
     map: 'https://www.google.com/maps/search/?api=1&query=Shirahige+Waterfall+Biei',
     driver: ['白ひげの滝（白金温泉）', '北海道上川郡美瑛町白金'],
     extraLink: ['白须瀑布官网', 'https://www.biei-hokkaido.jp/ja/facility/shirahige-waterfalls'],
-    backup: '① 冬天青池多冻着覆雪且 16:35 巴士易满载，直接 15:46 回美瑛最稳；② 旭川梅光轩招牌是酱油拉面（山头火为盐味），大黑屋烤羊肉仅时间充裕时备选，不拿排队赌火车。'
+    backup: '① 冬天青池多冻着覆雪且 16:35 巴士易满载，直接 15:46 回美瑛最稳；② 旭川梅光轩主打酱油拉面（山头火是盐味），大黑屋烤羊肉仅时间充裕时备选，不拿排队赌火车。'
   },
   d3: {
     num: 'D3', date: '1/23 六',
     img: './assets/otaru.jpg',
     badge: '1/23 限定手作',
-    title: '小樽北运河 · 百年老楼箔押',
-    lead: '专心玩小樽，不必硬逛完堺町商业街；14:00 亲手做金唐革纸箔押，傍晚看天决定是否上天狗山。',
+    title: '小樽站 → 籔半 → 北运河 → 旧邮船',
+    lead: '在「小樽站」下车专攻北线，不走堺町商业街；14:00 做箔押手工，傍晚默认看运河蓝灯。',
     steps: [
-      ['10:00', 'JR 快速直达小樽（约 35 分）', '睡醒出门，找家本地小馆吃午饭，先逛安静的北运河。'],
-      ['14:00', '旧日本邮船小樽支店 · 金唐革纸箔押', '14:00–15:30，成人 300 日元门票就能参加，免预约。'],
-      ['15:45', '傍晚二选一：天狗山 OR 蓝色运河', '天清缆车正常就上天狗山（往返 2,000 日元）；云低风大沿北运河走回主运河看蓝灯（亮至 22:30）。']
+      ['10:00', '札幌搭 JR 到「小樽站」（非南小樽）', '先逛都通商店街，11:15 去车站旁「籔半」吃热鲱鱼荞麦面（周六不预约，队太长立刻换附近店）。'],
+      ['12:40', '中央通 → 中央桥向北 → 北运河 → 运河公园', '沿安静的北运河拍旧仓库与港口，把最热闹的浅草桥留给傍晚。'],
+      ['13:40', '旧日本邮船小樽支店 · 金唐革纸箔押', '先看木柱与二楼墙纸；14:00–15:30 箔押体验，成人 300 日元门票免预约。'],
+      ['15:30', '默认走回主运河看蓝灯 → 18:00–18:30 返札幌', '冷了在 LeTAO 运河 Plaza 店喝热饮，走中央桥→浅草桥看蓝灯，回 Forza 附近吃晚饭。']
     ],
     map: 'https://www.google.com/maps/search/?api=1&query=Former+NYK+Otaru+Branch',
     driver: ['旧日本郵船株式会社小樽支店', '北海道小樽市色内3丁目7-8'],
-    extraLink: ['天狗山缆车', 'https://tenguyama.ckk.chuo-bus.co.jp/hours-and-fees/'],
-    backup: '旧邮船 1/23 活动无需预约，300 日元门票直接入场；主运河蓝灯日落即亮到 22:30，不必在冷风里久等。'
+    extraLink: ['北运河官方地图', 'https://www.city.otaru.lg.jp/docs/2020100900923/file_contents/R8kitaunga.pdf'],
+    backup: '只有山顶清透、缆车在开时才把傍晚换成天狗山（非叠加）：走到「色内1丁目」坐 9 路，或从小樽站前 ④ 号站台乘车；缆车往返 2,000 日元/人，冬季末班下山 20:00，下山前先看回小樽站公交末班时间。'
   },
   d4_main: {
     num: 'D4', date: '1/24 日',
     img: './assets/sapporo_date.jpg',
     badge: '札幌约会日',
     title: '帕菲 · 中古相机 · 古着 · AOAO',
-    lead: '睡够再出门的市区约会日，全在地下街与拱廊串联范围，冷天雪天都不怕。',
+    lead: '上午留给 Forza 周边慢醒，午后沿地下街与拱廊一站式逛完甜品、相机、古着与夜场水族馆。',
     steps: [
+      ['10:30', '自然醒 · Forza 周边与札幌站早午餐', '不赶早场，在大丸或札幌站周边慢悠悠喝咖啡吃午饭。'],
       ['13:00', '帕菲佐藤（海盐焦糖开心果帕菲）', '本店不预约，排太久立刻换六花亭札幌本店吃 300 日元雪こん芝士夹心。'],
-      ['14:30', '三越本馆 7F 中古相机（10:00–19:00）', 'Camera Collection 专营胶片/数码/中画幅二手相机与镜头。'],
-      ['16:00', '狸小路 7 丁目 BIG TIME 三层古着', '1F/2F/B1F 超大空间（11:30–21:30），顺路可扫狸小路 3/4 丁目 2nd STREET。'],
-      ['19:00', 'AOAO 水族馆（可选）或自由晚餐', '看水母与雪景投影（2,200 日元，最晚 21:00 入馆）；不想买票换免费 SCARTS 索尼展。']
+      ['14:30', '三越 7F 中古相机 + 狸小路 7 丁目 BIG TIME', 'Camera Collection（10:00–19:00）→ BIG TIME 三层古着（11:30–21:30）；想看免费展把 SCARTS（19:00 闭馆）放下午顺路看。'],
+      ['19:00', 'AOAO 水族馆（可选）或自由晚餐', '看水母与雪景投影（2,200 日元，最晚 21:00 入馆）；不想买票直接去吃晚饭。']
     ],
     map: 'https://www.google.com/maps/search/?api=1&query=BIG+TIME+Sapporo+Tanukikoji',
     driver: ['BIG TIME 札幌（狸小路7丁目）', '北海道札幌市中央区南2条西7丁目'],
     extraLink: ['AOAO 官网', 'https://aoao-sapporo.blue/actoflove26-27/'],
-    backup: '如果这天突然特别想泡雪地露天温泉，点页面上方「D4 周日方案切换」开关，就能一键切回丰平峡温泉半日攻略。'
+    backup: '① 狸小路 3/4 丁目顺路还有 2nd STREET 品牌二手；② 若临时特别想泡雪地露天温泉，点页面上方「D4 周日方案切换」开关切到丰平峡备选。'
   },
   d4_onsen: {
     num: 'D4', date: '1/24 日',
     img: './assets/onsen.jpg?v=3',
     badge: '温泉备选方案',
     title: '备选：丰平峡雪中露天温泉半日',
-    lead: '睡够再出门，泡真源泉雪地大露天池 + 吃现烤印度咖喱馕，下午回市区逛相机与古着。',
+    lead: '睡够再出门，泡真源泉雪地露天池 + 吃现烤印度咖喱馕，下午回市区逛相机与古着。',
     steps: [
-      ['09:30', '自然醒 · 札幌站附近吃早午餐', '不赶早班车，先确认河童号运行状态。'],
-      ['10:30', '河童号巴士直达丰平峡（约 75 分）', '提前看好巴士退改规则；暴雪停运直接切回市区约会主线。'],
-      ['12:00', '现烤印度咖喱馕 + 雪地露天温泉', '现场买入浴票（约 1,000 日元），漫天大雪泡热汤。'],
-      ['16:30', '回市区逛三越相机店 / BIG TIME 古着', '晚上自由吃烤肉、寿司或本地居酒屋。']
+      ['09:30', '自然醒 · 札幌站附近吃早午餐', '河童号往返需预约，可查 3,500 日元/人往返+入浴网购套票。'],
+      ['10:30', '河童号巴士出发前往丰平峡', '车程约 75 分；暴雪停运则直接切回市区约会主线。'],
+      ['12:00', '现烤印度咖喱馕 + 雪地露天温泉', '单买入浴票 1,300 日元/人，漫天大雪泡真源泉露天岩池。'],
+      ['15:15', '乘河童号返程 → 逛三越相机 / BIG TIME 古着', '约 16:30 回到市区，晚上自由吃烤肉、寿司或本地居酒屋。']
     ],
     map: 'https://www.google.com/maps/search/?api=1&query=Hoheikyo+Onsen',
     driver: ['豊平峡温泉', '北海道札幌市南区定山渓608-2'],
-    backup: '丰平峡温泉与餐厅支持现金/刷卡/扫码，建议仍备少量日币现金以防信号不佳。'
+    extraLink: ['河童号套票', 'https://www.jotetsu.co.jp/bus/busplan/'],
+    backup: '丰平峡单买入浴 1,300 日元/人；如确认去，提前查好河童号预约与退改期限，也可考虑 3,500 日元/人往返+入浴套票。'
   },
   d5: {
     num: 'D5', date: '1/25 一',
@@ -583,7 +586,7 @@ const DAYS_BASE = {
     steps: [
       ['10:30', 'Forza 退房 · 11:00 前后搭 JR', '目标 12:20 前抵达新千岁机场。'],
       ['12:30', '先办国际线托运值机 → 逛国内线', '吃拉面、冰淇淋，补齐六花亭/LeTAO 等手信。'],
-      ['15:20', 'HX691 返程 → 20:40 抵达香港 T1', '座位 58H / 58K。'],
+      ['15:20', 'HX691 返程 → 20:40 抵达香港 T1', '具体座位信息见手机订单。'],
       ['22:00', '永东跨境巴士回皇岗（按落地选班）', '22:00 为候选不写死；若选更晚班次，午夜后日期注意选 1/26。']
     ],
     map: 'https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport',
@@ -592,21 +595,21 @@ const DAYS_BASE = {
 };
 
 const WEATHER_DATA = {
-  sat: {
-    title: '周六首选：小樽天狗山夜景',
-    desc: '天空清透、缆车正常运营时，俯瞰雪中小樽港与万家灯火极美（往返 2,000 日元/人），和小樽行程无缝顺路。',
-    map: 'https://www.google.com/maps/search/?api=1&query=Otaru+Tenguyama+Ropeway',
-    link: ['天狗山官网', 'https://tenguyama.ckk.chuo-bus.co.jp/hours-and-fees/']
-  },
   canal: {
-    title: '周六稳妥版：小樽蓝色运河',
-    desc: '山顶云低或风大别硬上山，沿北运河慢慢走回主运河看蓝灯（日落亮至 22:30），免费且出片。',
+    title: '周六默认：小樽蓝色运河 → 回札幌吃晚饭',
+    desc: '15:30 做完箔押走回中央桥，冷了去 LeTAO 运河 Plaza 喝热饮，走中央桥→浅草桥看蓝灯（亮至 22:30），18:00–18:30 搭 JR 回 Forza 附近吃晚饭。',
     map: 'https://www.google.com/maps/search/?api=1&query=Otaru+Canal',
     link: ['蓝色运河信息', 'https://otaru.gr.jp/citizen/winter-bluecanal-2026']
   },
+  sat: {
+    title: '周六晴透替换：小樽天狗山夜景',
+    desc: '仅在山顶清透、缆车在开时替换运河线：到「色内1丁目」乘 9 路或小樽站前 ④ 号站台；缆车往返 2,000 日元/人，冬季末班下山 20:00（先看末班公交）。',
+    map: 'https://www.google.com/maps/search/?api=1&query=Otaru+Tenguyama+Ropeway',
+    link: ['天狗山冬季巴士', 'https://tenguyama.ckk.chuo-bus.co.jp/hours-and-fees/']
+  },
   wind: {
-    title: '札幌备选：JR Tower T38 展望室',
-    desc: '不想吹冷风又想看城市夜景，直接走去 Forza 旁边的 JR Tower 38 楼，室内暖气俯瞰雪夜全城。',
+    title: '札幌室内备选：JR Tower T38 展望室',
+    desc: '不想吹冷风又想看城市夜景，直接走去 Forza 附近的 JR Tower 38 楼，室内暖气俯瞰雪夜全城。',
     map: 'https://www.google.com/maps/search/?api=1&query=JR+Tower+Observatory+T38',
     link: ['T38 官网', 'https://www.jr-tower.com/t38_info']
   },
@@ -619,23 +622,25 @@ const WEATHER_DATA = {
 };
 
 const TAXI_CARDS = [
-  ['Forza 札幌站酒店', 'ホテルフォルツァ札幌駅前', '札幌市中央区北3条西2丁目1-1'],
+  ['Forza 札幌站酒店', 'ホテルフォルツァ札幌駅前', '札幌市中央区北3条西2丁目1-1（24番出口徒歩2分）'],
   ['白须瀑布（白金温泉）', '白ひげの滝（白金温泉）', '上川郡美瑛町白金'],
   ['旭川 梅光轩拉面', '旭川ラーメン 梅光軒 本店', '旭川市2条通8丁目 買物公園ピアザビルB1F'],
+  ['小樽 籔半荞麦面', 'そば処 籔半', '小樽市稲穂2丁目19-14'],
   ['旧日本邮船小樽支店', '旧日本郵船株式会社小樽支店', '小樽市色内3丁目7-8'],
   ['BIG TIME 狸小路7丁目', 'BIG TIME 札幌（狸小路7丁目）', '札幌市中央区南2条西7丁目'],
   ['丰平峡温泉（备选）', '豊平峡温泉', '札幌市南区定山渓608-2']
 ];
 
 const CHECKLIST = [
-  ['永东 04:45 跨境大巴票', '确认上车点：福田南路38号广银大厦'],
-  ['港航网上值机（起飞前 48h）', '最晚 07:00 前完成，到 T2 直接托运'],
-  ['临行复核 1/22 JR 时刻与指定席', '确认 09:00 札幌→旭川 & 19:00/20:00 回程'],
+  ['永东去程大巴订单核对', '核对广银大厦上车点、发车与预计抵港时间'],
+  ['港航网上值机（起飞前 48h）', '最晚 07:00 前完成，T2 Q 区 07:30 截载'],
+  ['1/21 机场单买 + 1/22–25 JR 四日券', '临行复核 1/22 09:00 去程与 19:00/20:00 回程指定席'],
   ['Visit Japan Web 提前填报', '截屏保存入境与海关二维码'],
-  ['防滑雪地靴 + 便携冰爪', '美瑛白须瀑布与小樽坡道必备'],
+  ['防滑雪地靴 + 便携冰爪', '美瑛蓝河桥与小樽坡道必备'],
   ['帽子、防水手套、围巾、暖宝宝', '蓝河桥风大，拍照护手很重要'],
-  ['日币现金（约 15,000–20,000 JPY）', '美瑛巴士、旧邮船、小馆备用'],
-  ['日本 eSIM / 流量卡 + 充电宝', '低温掉电快，随身带充电宝']
+  ['日币现金（约 15,000–20,000 JPY）', '美瑛巴士、籔半、旧邮船、小馆备用'],
+  ['日本 eSIM / 流量卡 + 充电宝', '低温掉电快，随身带充电宝'],
+  ['（若选丰平峡）预约河童号往返', '可查 3,500 日元/人往返+入浴网购套票']
 ];
 
 let useOnsen = localStorage.getItem('hk27_d4_onsen') === '1';
@@ -791,7 +796,7 @@ function showToast(msg) {
 }
 
 renderDays();
-renderWeather('sat');
+renderWeather('canal');
 renderChecklist();
 
 if ('serviceWorker' in navigator) {
