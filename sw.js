@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'hokkaido-2027-';
-const CACHE_NAME = CACHE_PREFIX + 'v15';
+const CACHE_NAME = CACHE_PREFIX + 'v16';
 const ASSETS = [
   './',
   './index.html',
@@ -34,26 +34,40 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  if (!event.request.url.startsWith(self.registration.scope)) return;
-  event.respondWith(
-    fetch(event.request)
-      .then((res) => {
-        if (res && res.status === 200) {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        }
-        return res;
-      })
-      .catch(async () => {
-        const cache = await caches.open(CACHE_NAME);
-        const match = await cache.match(event.request);
-        if (match) return match;
-        if (event.request.mode === 'navigate') {
-          const page = await cache.match('./index.html');
-          if (page) return page;
-        }
-        return Response.error();
-      })
-  );
+  const request = event.request;
+  if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
+
+  const cache = caches.open(CACHE_NAME).catch(() => null);
+  const isPage = request.mode === 'navigate';
+  const url = new URL(request.url);
+  const index = new URL('./index.html', self.registration.scope);
+  const home = new URL('./', self.registration.scope);
+  const isItinerary = isPage && (url.pathname === home.pathname || url.pathname === index.pathname);
+  const key = isItinerary ? index.href : request;
+  const network = fetch(request).catch(() => null);
+  // Keep the fetch alive if a weak connection made us show the saved page first.
+  event.waitUntil(network.then(async (res) => {
+    if (res?.status !== 200) return;
+    // Clone before the caller can consume a streamed response.
+    const copy = res.clone();
+    const current = await cache;
+    if (current) await current.put(key, copy);
+  }).catch(() => {}));
+
+  event.respondWith((async () => {
+    const current = await cache;
+    const saved = await current?.match(key).catch(() => null);
+    if (!saved) return (await network) || Response.error();
+    // Local photos and core assets can be used immediately; refresh in the background.
+    if (!isPage) return saved;
+    let timer;
+    try {
+      const res = await Promise.race([network, new Promise(resolve => {
+        timer = setTimeout(() => resolve(null), 1800);
+      })]);
+      return res && res.status < 500 ? res : saved;
+    } finally {
+      clearTimeout(timer);
+    }
+  })());
 });
