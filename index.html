@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>北海道 2027 冬 · 5天4晚</title>
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -100,18 +100,6 @@
     }
     .swap-text { font-size: 12.5px; color: var(--sub); line-height: 1.4; }
     .swap-text strong { color: var(--ink); display: block; font-size: 13px; }
-    .switch {
-      position: relative; width: 44px; height: 26px; flex-shrink: 0;
-      background: #CBD5E1; border-radius: 999px; transition: 0.2s;
-    }
-    .switch.on { background: var(--accent); }
-    .switch::after {
-      content: ""; position: absolute; top: 3px; left: 3px;
-      width: 20px; height: 20px; border-radius: 50%;
-      background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.18);
-      transition: 0.2s;
-    }
-    .switch.on::after { transform: translateX(18px); }
 
     .day-pills {
       display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
@@ -280,6 +268,66 @@
     }
     .modal-jp { font-size: 23px; font-weight: 800; line-height: 1.35; margin: 10px 0 8px; color: var(--ink); }
     .modal-addr { font-size: 14px; color: var(--sub); margin-bottom: 18px; }
+    /* Keep the itinerary in front; use extra desktop width for the overview. */
+    :root { --topbar-height: 70px; --muted: #64748B; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid #0369A1; outline-offset: 3px; }
+    .topbar { padding-top: calc(12px + env(safe-area-inset-top, 0px)); gap: 8px; }
+    .status-pill { flex: none; }
+    .plan-layout { display: grid; gap: 14px; }
+    #day-pane { min-width: 0; scroll-margin-top: var(--topbar-height); }
+    .day-dock { position: sticky; top: var(--topbar-height); z-index: 20; background: var(--bg); padding: 4px 0 10px; }
+    .day-pills { margin-bottom: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+    .day-pill { min-height: 56px; padding: 6px 1px; border-radius: 11px; }
+    .day-pill .d-num { font-size: 12px; }
+    .day-pill .d-date { font-size: 10.5px; white-space: nowrap; }
+    .card-head { flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+    .day-card h2 { font-size: clamp(21px, 4.6vw, 28px); line-height: 1.25; margin: 6px 0 8px; }
+    .eyebrow { color: #0369A1; font-size: 12px; font-weight: 700; }
+    .day-card .card-lead { margin-bottom: 16px; }
+    .day-card .card-media { height: clamp(130px, 33vw, 210px); }
+    .step { grid-template-columns: 55px minmax(0, 1fr); }
+    .step-time { font-variant-numeric: tabular-nums; }
+    .btn, .nav-btn { min-height: 44px; }
+    .quick-card { background: var(--accent-soft); border: 1px solid #BAE6FD; border-radius: 14px; padding: 10px 12px; margin-bottom: 16px; }
+    .quick-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
+    .quick-head h3 { margin: 0; font-size: 15px; color: #075985; }
+    .quick-head .btn { background: #fff; }
+    .quick-list { margin: 4px 0 0; }
+    .quick-list > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; padding: 8px 0; border-top: 1px solid #D8EDF9; }
+    .quick-list dt { font-weight: 700; font-size: 12px; }
+    .quick-list dd { margin: 0; font-size: 13px; color: var(--sub); }
+    .quick-card .actions { margin-top: 6px; }
+    .pager { display: flex; justify-content: space-between; gap: 8px; }
+    .pager .btn:last-child { margin-left: auto; }
+    .swap-bar { justify-content: flex-start; }
+    .swap-bar .btn { margin-left: auto; }
+    .chk-item { width: 100%; min-height: 44px; text-align: left; background: transparent; }
+    .b-row { gap: 12px; }
+    .b-row > :last-child { white-space: nowrap; }
+    .modal { width: min(420px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 22px; background: white; }
+    .modal[open] { display: block; }
+    .modal::backdrop { background: rgba(15, 23, 42, 0.55); }
+    .modal-addr { user-select: text; }
+    .toast { bottom: calc(80px + var(--safe-bottom)); max-width: calc(100% - 28px); white-space: normal; text-align: center; }
+    @media (min-width: 820px) {
+      .app { max-width: 1080px; }
+      .topbar { padding-inline: 22px; }
+      .panel { padding: 18px 22px 24px; }
+      #panel-plan.active .plan-layout { grid-template-columns: minmax(230px, 0.68fr) minmax(0, 1.55fr); align-items: start; gap: 22px; }
+      .overview { order: -1; }
+      .hero img { height: 185px; }
+      #panel-weather.active, #panel-logistics.active, #panel-budget.active { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+      #panel-logistics > :first-child { grid-row: span 2; }
+      .nav-inner { max-width: 720px; }
+    }
+    @media (max-width: 360px) {
+      .panel { padding-inline: 10px; }
+      .card-pad { padding-inline: 12px; }
+      .quick-list > div { grid-template-columns: 1fr; gap: 2px; }
+    }
+    @media (max-height: 480px) { .day-dock { position: static; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
@@ -294,7 +342,21 @@
 
   <!-- PANEL 1: 行程 -->
   <section id="panel-plan" class="panel active">
-    <div class="hero">
+    <div class="plan-layout">
+      <div id="day-pane">
+        <div class="day-dock"><div class="day-pills" id="day-pills" role="group" aria-label="每天行程"></div></div>
+        <div class="swap-bar" id="swap-bar" hidden>
+          <div class="swap-text">
+            <strong>周日方案</strong>
+            <span id="swap-desc"></span>
+          </div>
+          <button type="button" id="swap-toggle" class="btn soft" aria-controls="day-content"></button>
+        </div>
+        <div id="day-content"></div>
+        <div id="day-pager" class="pager" aria-label="上一天或下一天"></div>
+      </div>
+      <aside class="overview">
+        <div class="hero">
       <img src="./assets/hero.jpg" alt="札幌冬景" />
       <div class="hero-body">
         <div class="hero-tags">
@@ -304,20 +366,11 @@
           <span class="tag">札幌约会</span>
         </div>
         <h2 class="hero-title">白须瀑布 · 小樽 · 札幌约会日</h2>
-        <p class="hero-sub">不去动物园、不赶大巴团，周日自由逛甜品古着相机，丰平峡温泉留作一键备选。</p>
+        <p class="hero-sub">札幌连住四晚 · 周日可改泡温泉</p>
       </div>
+        </div>
+      </aside>
     </div>
-
-    <div class="swap-bar">
-      <div class="swap-text">
-        <strong>D4 周日方案切换</strong>
-        <span id="swap-desc">当前：主线 · 札幌甜品 / 古着 / 中古相机约会日</span>
-      </div>
-      <button id="swap-toggle" class="switch" aria-label="切换周日为丰平峡温泉备选"></button>
-    </div>
-
-    <div class="day-pills" id="day-pills"></div>
-    <div id="day-content"></div>
   </section>
 
   <!-- PANEL 2: 夜景&天气 -->
@@ -327,7 +380,7 @@
         <h2 class="card-title">夜景不硬塞 · 看天选一次</h2>
         <span class="tag blue">按实况手动选</span>
       </div>
-      <p class="card-lead">点击当晚实际天气，直接决定去哪看、不花冤枉钱。</p>
+      <p class="card-lead">按能见度和缆车运营情况选一处。</p>
       <div class="weather-grid">
         <button class="w-btn active" data-w="canal">
           <span class="w-ico">🏮</span>
@@ -350,7 +403,7 @@
           <span>省门票去吃喝</span>
         </button>
       </div>
-      <div id="weather-result" style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;"></div>
+      <div id="weather-result" aria-live="polite" style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;"></div>
     </div>
 
     <div class="card card-pad">
@@ -469,7 +522,7 @@
   </section>
 </div>
 
-<nav class="bottom-nav">
+<nav class="bottom-nav" aria-label="攻略栏目">
   <div class="nav-inner">
     <button class="nav-btn active" data-tab="plan"><span class="ico">🗓️</span>行程</button>
     <button class="nav-btn" data-tab="weather"><span class="ico">🌃</span>夜景天气</button>
@@ -478,19 +531,19 @@
   </div>
 </nav>
 
-<div id="toast" class="toast">已复制</div>
+<div id="toast" class="toast" role="status"></div>
 
-<div id="driver-modal" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
+<dialog id="driver-modal" class="modal" aria-label="给司机看的日文地址">
   <div class="modal-card">
     <span class="tag blue">请出示给司机</span>
     <div id="m-jp" class="modal-jp"></div>
     <div id="m-addr" class="modal-addr"></div>
     <div class="actions" style="justify-content:center;">
       <button class="btn soft" id="m-copy">复制地址</button>
-      <button class="btn primary" onclick="document.getElementById('driver-modal').classList.remove('open')">关闭</button>
+      <button class="btn primary" id="m-close">关闭</button>
     </div>
   </div>
-</div>
+</dialog>
 
 <script>
 const DAYS_BASE = {
@@ -499,7 +552,7 @@ const DAYS_BASE = {
     img: null,
     badge: '抵达适应',
     title: '抵达札幌 · 拖箱入住',
-    lead: '首日交通写死、游玩不写死：以实际出票站点和班次为准，优先留足值机余量。',
+    lead: '05:30 目标到香港机场。抵达札幌后只吃饭、休息。',
     steps: [
       ['凌晨', '皇岗接永东赴港 → 08:30 HX690', '以车票站点和班次为准；广银大厦站不等于皇岗旅检大楼。目标 05:30 到香港机场，香港时间 07:30 是 T2 Q 区托运截载线。'],
       ['14:20', '新千岁落地 → 跟 JR 指示去国内楼 B1', '单买 JR 快速 Airport（1,230 日元/人，约 37 分），四日券从次日再用。'],
@@ -514,8 +567,8 @@ const DAYS_BASE = {
     num: 'D2', date: '1/22 五',
     img: './assets/shirahige.jpg',
     badge: '唯一必去：白须瀑布',
-    title: '美瑛白须瀑布（旭川晚饭顺路可选）',
-    lead: '全程最累的一天（累在坐车、等车和冷）。只给白须瀑布一个必去名额，青池与旭川晚饭有余力才去。',
+    title: '美瑛 · 白须瀑布',
+    lead: '主线只看白须瀑布。青池和旭川晚饭随体力取舍。',
     quickCard: [
       ['去程站牌', '美瑛站前〔南侧〕13:45 → 14:11 白金温泉（早排队防满载）'],
       ['回程①（顺）', '15:46 巴士 → 16:14 美瑛 → 接 16:28 JR → 17:01 旭川（有余力北口吃梅光轩，19:00 回札幌）'],
@@ -543,7 +596,7 @@ const DAYS_BASE = {
     img: './assets/otaru.jpg',
     badge: '一条完整慢线',
     title: '小樽站 → 北运河 → 旧邮船 → 蓝运河',
-    lead: '走一条完整的线，不走景点清单。金箔体验是周六加分项；想上天狗山就替换后半段，不硬加。',
+    lead: '从北运河进，沿蓝运河收尾。天狗山只替换后半段。',
     steps: [
       ['10:00', '札幌搭 JR 到「小樽站」（非南小樽）', '逛都通商店街，11:15 去车站旁「籔半」吃热鲱鱼荞麦面（周六不预约，队太长立刻换附近店）。'],
       ['12:40', '中央通 → 中央桥向北 → 北运河 → 运河公园', '沿安静的北运河拍旧仓库与港口，不走堺町商业街。'],
@@ -561,9 +614,9 @@ const DAYS_BASE = {
     img: './assets/sapporo_date.jpg',
     badge: '真正留白日',
     title: '上午留白 · 下午随心挑 1–2 个逛',
-    lead: '下午 1 点前不安排景点，就在 Forza 附近吃早午饭；下午古着、甜品、展览出门前挑一两个就好。',
+    lead: '上午在 Forza 附近吃早午饭；下午选 1–2 项。',
     steps: [
-      ['13:00前', '真正留白：睡到自然醒 · Forza 周边吃早午饭', '不设闹钟、不赶场，在大丸或酒店附近慢悠悠喝咖啡。'],
+      ['13:00前', 'Forza 周边早午饭', '大丸或酒店附近找家咖啡店。'],
       ['备选①', '甜品：帕菲佐藤（排太久换六花亭本店）', '海盐焦糖开心果帕菲不预约；队太长立刻换六花亭 300 日元雪こん芝士夹心。'],
       ['备选②', '逛店：三越 7F 中古相机 / 狸小路 7 丁目 BIG TIME', 'Camera Collection（10:00–19:00）；BIG TIME 三层古着（11:30–21:30）。'],
       ['备选③', '展览/夜游：下午 SCARTS（19:00闭）或晚间 AOAO', '都是可选项，逛累了随时停下吃喝或回酒店附近吃晚饭。']
@@ -571,18 +624,18 @@ const DAYS_BASE = {
     map: 'https://www.google.com/maps/search/?api=1&query=BIG+TIME+Sapporo+Tanukikoji',
     driver: ['BIG TIME 札幌（狸小路7丁目）', '北海道札幌市中央区南2条西7丁目'],
     extraLink: ['SCARTS 展讯', 'https://siaf.jp/en/2027/venue/scarts/'],
-    backup: '丰平峡温泉是整块替换方案，不是额外任务；想泡汤直接点页面上方「D4 周日方案切换」开关。'
+    backup: '想泡汤可用上方按钮切换，不与市区行程叠加。'
   },
   d4_onsen: {
     num: 'D4', date: '1/24 日',
     img: './assets/onsen.jpg?v=3',
     badge: '整块替换方案',
     title: '整块替换：丰平峡雪中露天温泉',
-    lead: '想泡汤就直接用这天整块替换市区逛店，不硬塞额外任务，睡够再出门。',
+    lead: '替换札幌市区行程。河童号往返先确认预约。',
     steps: [
       ['09:30', '自然醒 · 札幌站附近吃早午餐', '河童号往返需预约，可查 3,500 日元/人往返+入浴网购套票。'],
       ['10:30', '河童号巴士出发前往丰平峡', '车程约 75 分；暴雪停运则切回市区留白日。'],
-      ['12:00', '现烤印度咖喱馕 + 雪地露天温泉', '单买入浴票 1,300 日元/人，漫天大雪泡真源泉露天岩池。'],
+      ['12:00', '现烤印度咖喱馕 + 雪地露天温泉', '单买入浴票 1,300 日元/人，露天浴池男女分开。'],
       ['15:15', '乘河童号返程 → 约 16:30 回市区', '晚上轻松吃顿晚饭，收拾行李。']
     ],
     map: 'https://www.google.com/maps/search/?api=1&query=Hoheikyo+Onsen',
@@ -659,86 +712,94 @@ const CHECKLIST = [
   ['日本 eSIM / 流量卡 + 充电宝', '低温掉电快，随身带充电宝']
 ];
 
-let useOnsen = localStorage.getItem('hk27_d4_onsen') === '1';
+const DAY_LABELS = ['抵达', '美瑛', '小樽', '札幌', '返程'];
+const readSaved = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+const writeSaved = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+const get = (id) => document.getElementById(id);
+let useOnsen = readSaved('hk27_d4_onsen') === '1';
 let activeDay = 0;
-let checked = JSON.parse(localStorage.getItem('hk27_chk') || '[]');
+let activeTab = 'plan';
+let checked = [];
+try {
+  const saved = JSON.parse(readSaved('hk27_chk') || '[]');
+  if (Array.isArray(saved)) checked = [...new Set(saved.filter(i => Number.isInteger(i) && i >= 0 && i < CHECKLIST.length))];
+} catch {}
+const dayPills = get('day-pills');
+const dayPane = get('day-pane');
+const swapButton = get('swap-toggle');
+const driverDialog = get('driver-modal');
+const topbar = document.querySelector('.topbar');
 
 function getDays() {
-  return [
-    DAYS_BASE.d1,
-    DAYS_BASE.d2,
-    DAYS_BASE.d3,
-    useOnsen ? DAYS_BASE.d4_onsen : DAYS_BASE.d4_main,
-    DAYS_BASE.d5
-  ];
+  return [DAYS_BASE.d1, DAYS_BASE.d2, DAYS_BASE.d3, useOnsen ? DAYS_BASE.d4_onsen : DAYS_BASE.d4_main, DAYS_BASE.d5];
 }
+dayPills.innerHTML = getDays().map((d, i) => `
+  <button type="button" class="day-pill" data-day="${i}" aria-controls="day-content" aria-label="${d.date} ${DAY_LABELS[i]}">
+    <span class="d-num">${DAY_LABELS[i]}</span><span class="d-date">${d.date}</span>
+  </button>`).join('');
 
 function renderDays() {
-  const days = getDays();
-  document.getElementById('swap-toggle').classList.toggle('on', useOnsen);
-  document.getElementById('swap-desc').textContent = useOnsen
-    ? '当前：备选 · 丰平峡雪地露天温泉半日（可随时切回）'
-    : '当前：主线 · 札幌甜品 / 古着 / 中古相机约会日';
-
-  document.getElementById('day-pills').innerHTML = days.map((d, i) => `
-    <button class="day-pill ${i === activeDay ? 'active' : ''}" onclick="selectDay(${i})">
-      <span class="d-num">${d.num}</span>
-      <span class="d-date">${d.date}</span>
-    </button>
-  `).join('');
-
-  const cur = days[activeDay];
-  document.getElementById('day-content').innerHTML = `
-    <div class="card">
-      ${cur.img ? `<img class="card-media" src="${cur.img}" alt="${cur.title}" />` : ''}
+  const cur = getDays()[activeDay];
+  get('swap-bar').hidden = activeDay !== 3;
+  swapButton.textContent = useOnsen ? '切回市区' : '改去温泉';
+  get('swap-desc').textContent = useOnsen ? '丰平峡温泉' : '札幌市区';
+  dayPills.querySelectorAll('button').forEach((button, i) => {
+    button.classList.toggle('active', i === activeDay);
+    if (i === activeDay) button.setAttribute('aria-current', 'date');
+    else button.removeAttribute('aria-current');
+  });
+  const links = (cur.extraMaps || []).map(([label, url]) =>
+    `<a class="btn" target="_blank" rel="noopener" href="${url}">${label}</a>`).join('');
+  get('day-content').innerHTML = `
+    <article class="card day-card" aria-labelledby="day-title">
       <div class="card-pad">
-        <div class="card-head">
-          <h3 class="card-title">${cur.title}</h3>
-          <span class="tag blue">${cur.badge}</span>
-        </div>
+        <div class="eyebrow">${cur.num} · ${cur.date} · ${cur.badge}</div>
+        <h2 id="day-title" tabindex="-1">${cur.title}</h2>
         <p class="card-lead">${cur.lead}</p>
         ${cur.quickCard ? `
-          <div style="background:var(--accent-soft);border:1px solid #BAE6FD;border-radius:12px;padding:10px 12px;margin-bottom:14px;">
-            <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px;">雪地同屏换乘卡（不用翻页）</div>
-            ${cur.quickCard.map(q => `<div style="font-size:12.5px;color:var(--ink);margin:4px 0;"><strong>${q[0]}：</strong><span style="color:var(--sub);">${q[1]}</span></div>`).join('')}
-          </div>
-        ` : ''}
+          <section class="quick-card" aria-labelledby="quick-title">
+            <div class="quick-head"><h3 id="quick-title">美瑛换乘卡 · 日本时间</h3>
+              <button type="button" class="btn" id="copy-connection">复制车次</button></div>
+            <dl class="quick-list">${cur.quickCard.map(([label, detail]) =>
+              `<div><dt>${label}</dt><dd>${detail}</dd></div>`).join('')}</dl>
+            <div class="actions">${links}</div>
+          </section>` : ''}
         <div class="timeline">
-          ${cur.steps.map(s => `
-            <div class="step">
-              <div class="step-time">${s[0]}</div>
-              <div class="step-body">
-                <h4>${s[1]}</h4>
-                <p>${s[2]}</p>
-              </div>
-            </div>
-          `).join('')}
+          ${cur.steps.map(([time, title, detail]) => `
+            <div class="step"><div class="step-time">${time}</div>
+              <div class="step-body"><h4>${title}</h4><p>${detail}</p></div></div>`).join('')}
         </div>
         <div class="actions">
-          <a class="btn primary" target="_blank" href="${cur.map}">Google 地图</a>
-          <button class="btn soft" onclick="showDriver('${cur.driver[0]}','${cur.driver[1]}')">给司机看</button>
-          ${cur.extraMaps ? cur.extraMaps.map(m => `<a class="btn" target="_blank" href="${m[1]}">📍 ${m[0]}</a>`).join('') : ''}
-          ${cur.extraLink ? `<a class="btn" target="_blank" href="${cur.extraLink[1]}">${cur.extraLink[0]} ↗</a>` : ''}
+          <a class="btn primary" target="_blank" rel="noopener" href="${cur.map}">目的地地图</a>
+          <button type="button" class="btn soft" id="day-driver">给司机看</button>
+          ${cur.quickCard ? '' : links}
+          ${cur.extraLink ? `<a class="btn" target="_blank" rel="noopener" href="${cur.extraLink[1]}">${cur.extraLink[0]} ↗</a>` : ''}
         </div>
-        ${cur.backup ? `
-          <details>
-            <summary>备选与避坑提示</summary>
-            <div class="details-body"><p>${cur.backup}</p></div>
-          </details>
-        ` : ''}
+        ${cur.backup ? `<details><summary>备选与避坑</summary><div class="details-body"><p>${cur.backup}</p></div></details>` : ''}
       </div>
-    </div>
-  `;
+      ${cur.img ? `<img class="card-media" src="${cur.img}" alt="" loading="lazy" />` : ''}
+    </article>`;
+  get('day-driver').addEventListener('click', () => showDriver(...cur.driver));
+  get('copy-connection')?.addEventListener('click', () => copyText(
+    ['1/22 美瑛换乘 · 日本时间', ...cur.quickCard.map(q => q.join('：'))].join('\n'),
+    '已复制美瑛换乘卡', '复制失败，可长按文字或截图'));
+  get('day-pager').innerHTML =
+    (activeDay > 0 ? `<button type="button" class="btn" data-day="${activeDay - 1}">← ${DAY_LABELS[activeDay - 1]}</button>` : '') +
+    (activeDay < 4 ? `<button type="button" class="btn" data-day="${activeDay + 1}">${DAY_LABELS[activeDay + 1]} →</button>` : '');
 }
 
-function selectDay(i) { activeDay = i; renderDays(); }
-
-document.getElementById('swap-toggle').addEventListener('click', () => {
+function pickDay(event, moveFocus) {
+  const button = event.target.closest('button[data-day]');
+  if (!button) return;
+  selectDay(Number(button.dataset.day), moveFocus);
+}
+dayPills.addEventListener('click', event => pickDay(event, false));
+get('day-pager').addEventListener('click', event => pickDay(event, true));
+swapButton.addEventListener('click', () => {
   useOnsen = !useOnsen;
-  localStorage.setItem('hk27_d4_onsen', useOnsen ? '1' : '0');
-  activeDay = 3;
+  writeSaved('hk27_d4_onsen', useOnsen ? '1' : '0');
   renderDays();
-  showToast(useOnsen ? 'D4 已切换为：丰平峡温泉备选' : 'D4 已切回：札幌约会主线');
+  showToast(useOnsen ? '周日：丰平峡温泉' : '周日：札幌市区');
 });
 
 function renderWeather(key) {
@@ -753,9 +814,13 @@ function renderWeather(key) {
   `;
 }
 document.querySelectorAll('.w-btn').forEach(btn => {
+  btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
+  btn.setAttribute('aria-controls', 'weather-result');
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.w-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    document.querySelectorAll('.w-btn').forEach(b => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
     renderWeather(btn.dataset.w);
   });
 });
@@ -771,54 +836,116 @@ document.getElementById('taxi-list').innerHTML = TAXI_CARDS.map(t => `
 `).join('');
 
 function renderChecklist() {
-  document.getElementById('chk-list').innerHTML = CHECKLIST.map((item, idx) => {
-    const done = checked.includes(idx);
-    return `
-      <div class="chk-item ${done ? 'done' : ''}" onclick="toggleChk(${idx})">
-        <div class="chk-box">${done ? '✓' : ''}</div>
-        <div class="chk-txt">
-          <strong>${item[0]}</strong>
-          <span>${item[1]}</span>
-        </div>
-      </div>
-    `;
-  }).join('');
-  document.getElementById('chk-count').textContent = `${checked.length} / ${CHECKLIST.length}`;
-  document.getElementById('chk-fill').style.width = `${(checked.length / CHECKLIST.length) * 100}%`;
-}
-function toggleChk(idx) {
-  checked = checked.includes(idx) ? checked.filter(i => i !== idx) : [...checked, idx];
-  localStorage.setItem('hk27_chk', JSON.stringify(checked));
-  renderChecklist();
+  const list = get('chk-list');
+  if (!list.children.length) {
+    list.innerHTML = CHECKLIST.map(([label, detail], idx) => `
+      <button type="button" class="chk-item" data-check="${idx}">
+        <span class="chk-box" aria-hidden="true"></span>
+        <span class="chk-txt"><strong>${label}</strong><span>${detail}</span></span>
+      </button>`).join('');
+    list.addEventListener('click', event => {
+      const btn = event.target.closest('[data-check]');
+      if (!btn) return;
+      const i = Number(btn.dataset.check);
+      checked = checked.includes(i) ? checked.filter(x => x !== i) : [...checked, i];
+      writeSaved('hk27_chk', JSON.stringify(checked));
+      renderChecklist();
+    });
+  }
+  Array.from(list.children).forEach((btn, i) => {
+    const done = checked.includes(i);
+    btn.classList.toggle('done', done);
+    btn.setAttribute('aria-pressed', String(done));
+    btn.firstElementChild.textContent = done ? '✓' : '';
+  });
+  get('chk-count').textContent = `${checked.length} / ${CHECKLIST.length}`;
+  get('chk-fill').style.width = `${checked.length / CHECKLIST.length * 100}%`;
 }
 
-document.querySelectorAll('.nav-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const tab = btn.dataset.tab;
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
-    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
-    window.scrollTo({ top: 0, behavior: 'instant' });
+const tabButtons = [...document.querySelectorAll('.nav-btn')];
+const panels = [...document.querySelectorAll('.panel')];
+function scrollToStart() { window.scrollTo(0, 0); }
+function setTab(tab) {
+  activeTab = tab;
+  tabButtons.forEach(b => {
+    const selected = b.dataset.tab === tab;
+    b.classList.toggle('active', selected);
+    b.setAttribute('aria-controls', 'panel-' + b.dataset.tab);
+    if (selected) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
   });
-});
+  panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+}
+function routeTo(hash) {
+  if (location.hash !== '#' + hash) history.pushState(null, '', '#' + hash);
+}
+function selectDay(index, moveFocus = false) {
+  if (index < 0 || index >= DAY_LABELS.length) return;
+  activeDay = index;
+  routeTo('d' + (index + 1));
+  setTab('plan');
+  renderDays();
+  scrollToStart();
+  if (moveFocus) get('day-title').focus({preventScroll: true});
+}
+function readRoute() {
+  const hash = location.hash.slice(1);
+  if (/^d[1-5]$/.test(hash)) activeDay = Number(hash[1]) - 1;
+  else if (!hash) activeDay = 0;
+  setTab(['weather', 'logistics', 'budget'].includes(hash) ? hash : 'plan');
+  renderDays();
+  scrollToStart();
+}
+tabButtons.forEach(b => b.addEventListener('click', () => {
+  const tab = b.dataset.tab;
+  if (activeTab !== tab) routeTo(tab === 'plan' ? 'd' + (activeDay + 1) : tab);
+  setTab(tab);
+  scrollToStart();
+}));
+window.addEventListener('hashchange', readRoute);
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+const sizeTopbar = () => document.documentElement.style.setProperty('--topbar-height', topbar.offsetHeight + 'px');
+sizeTopbar();
+if ('ResizeObserver' in window) new ResizeObserver(sizeTopbar).observe(topbar);
 
 function showDriver(jp, addr) {
-  document.getElementById('m-jp').textContent = jp;
-  document.getElementById('m-addr').textContent = addr;
-  document.getElementById('m-copy').onclick = () => copyText(`${jp} ${addr}`);
-  document.getElementById('driver-modal').classList.add('open');
+  get('m-jp').textContent = jp;
+  get('m-addr').textContent = addr;
+  get('m-copy').onclick = () => copyText(jp + ' ' + addr, '已复制日文地址', '复制失败，请长按地址');
+  if (!driverDialog.open) driverDialog.showModal();
 }
-function copyText(txt) {
-  navigator.clipboard?.writeText(txt).then(() => showToast('已复制日文地址')).catch(() => showToast('请长按文字复制'));
+get('m-close').addEventListener('click', () => driverDialog.close());
+driverDialog.addEventListener('click', e => { if (e.target === driverDialog) driverDialog.close(); });
+
+async function copyText(value, success, failure) {
+  try {
+    await navigator.clipboard.writeText(value);
+    showToast(success);
+  } catch {
+    const base = driverDialog.open ? driverDialog : document.body;
+    const before = document.activeElement;
+    const field = document.createElement('textarea');
+    field.value = value;
+    field.style.cssText = 'position:fixed;left:-9999px;top:0;';
+    base.appendChild(field);
+    field.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch {}
+    field.remove();
+    before?.focus({preventScroll: true});
+    showToast(copied ? success : failure);
+  }
 }
+let toastTimer;
 function showToast(msg) {
-  const t = document.getElementById('toast');
+  const t = get('toast');
   t.textContent = msg;
   t.classList.add('show');
-  clearTimeout(window._tt);
-  window._tt = setTimeout(() => t.classList.remove('show'), 2000);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
 }
 
-renderDays();
+readRoute();
 renderWeather('canal');
 renderChecklist();
 
