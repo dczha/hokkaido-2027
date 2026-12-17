@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'hokkaido-2027-';
-const CACHE_NAME = CACHE_PREFIX + 'v12';
+const CACHE_NAME = CACHE_PREFIX + 'v13';
 const ASSETS = [
   './',
   './index.html',
