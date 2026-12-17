@@ -1,13 +1,13 @@
 {
   "name": "2027 北海道 5天4晚冬季攻略",
   "short_name": "北海道2027",
-  "description": "2027.01.21–01.25 札幌+小樽+旭山动物园美瑛+丰平峡双人冬季手机离线攻略",
+  "description": "2027.01.21–01.25 札幌、美瑛白须瀑布与小樽的双人冬季离线攻略",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f4f7fb",
-  "theme_color": "#0284c7",
+  "background_color": "#F3F6F9",
+  "theme_color": "#FAFCFE",
   "icons": [
     {
       "src": "./icon-192.png",
