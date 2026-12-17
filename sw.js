@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hokkaido-2027-v10';
+const CACHE_NAME = 'hokkaido-2027-v11';
 const ASSETS = [
   './',
   './index.html',
