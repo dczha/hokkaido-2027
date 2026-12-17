@@ -380,6 +380,11 @@
     @media (max-width: 360px) {
       .panel { padding-left: max(10px, calc(var(--safe-left) + 8px)); padding-right: max(10px, calc(var(--safe-right) + 8px)); }
     }
+    /* The home-screen app uses its own compact header and system-safe bottom bar. */
+    .home-screen-app .topbar { padding-top: calc(8px + var(--safe-top)); padding-bottom: 9px; }
+    .home-screen-app .bottom-nav { background: #FAFCFE; }
+    .home-screen-app .bottom-nav .nav-btn { min-height: 48px; }
+    .home-screen-app .status-pill { background: var(--accent-soft); color: #225273; }
   </style>
 </head>
 <body>
@@ -389,7 +394,7 @@
       <h1>北海道 · 2027 冬</h1>
       <span>1/21 周四 – 1/25 周一 · 双人 5天4晚</span>
     </div>
-    <div class="status-pill">机酒已锁</div>
+    <span class="status-pill" id="offline-status" role="status" hidden>离线浏览</span>
   </header>
 
   <!-- PANEL 1: 行程 -->
@@ -757,6 +762,9 @@ const DAY_LABELS = ['抵达', '美瑛', '小樽', '札幌', '返程'];
 const readSaved = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
 const writeSaved = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
 const get = (id) => document.getElementById(id);
+const isHomeScreenApp = navigator.standalone === true ||
+  (typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches);
+document.documentElement.classList.toggle('home-screen-app', isHomeScreenApp);
 let useOnsen = readSaved('hk27_d4_onsen') === '1';
 let activeDay = 0;
 let activeTab = 'plan';
@@ -931,6 +939,7 @@ function routeTo(hash) {
 function selectDay(index, moveFocus = false) {
   if (index < 0 || index >= DAY_LABELS.length) return;
   activeDay = index;
+  if (isHomeScreenApp) writeSaved('hk27_last_day', String(activeDay + 1));
   routeTo('d' + (index + 1));
   setTab('plan');
   renderDays();
@@ -939,8 +948,13 @@ function selectDay(index, moveFocus = false) {
 }
 function readRoute() {
   const hash = location.hash.slice(1);
-  if (/^d[1-5]$/.test(hash)) activeDay = Number(hash[1]) - 1;
-  else if (!hash) activeDay = 0;
+  if (/^d[1-5]$/.test(hash)) {
+    activeDay = Number(hash[1]) - 1;
+    if (isHomeScreenApp) writeSaved('hk27_last_day', hash[1]);
+  } else if (!hash) {
+    const lastDay = isHomeScreenApp ? readSaved('hk27_last_day') : null;
+    activeDay = /^[1-5]$/.test(lastDay || '') ? Number(lastDay) - 1 : 0;
+  }
   setTab(['weather', 'logistics', 'budget'].includes(hash) ? hash : 'plan');
   renderDays();
   scrollToStart();
@@ -1013,6 +1027,16 @@ renderChecklist();
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+if (isHomeScreenApp) {
+  const reflectConnection = () => {
+    const status = get('offline-status');
+    status.hidden = navigator.onLine !== false;
+  };
+  reflectConnection();
+  window.addEventListener('online', reflectConnection);
+  window.addEventListener('offline', reflectConnection);
+  window.addEventListener('pageshow', reflectConnection);
 }
 </script>
 </body>
