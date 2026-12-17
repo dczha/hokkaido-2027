@@ -46,7 +46,6 @@
       padding-bottom: calc(82px + var(--safe-bottom));
     }
 
-    /* Top Header */
     .topbar {
       position: sticky; top: 0; z-index: 30;
       background: rgba(255, 255, 255, 0.92);
@@ -65,21 +64,18 @@
       padding: 5px 10px; border-radius: 999px;
     }
 
-    /* Sections */
     .panel { display: none; padding: 14px 14px 20px; animation: fadeIn 0.2s ease; }
     .panel.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
-    /* Hero Card */
     .hero {
-      position: relative;
       border-radius: var(--radius);
       overflow: hidden;
       background: var(--card);
       border: 1px solid var(--line);
       margin-bottom: 12px;
     }
-    .hero img { width: 100%; height: 168px; object-fit: cover; display: block; }
+    .hero img { width: 100%; height: 160px; object-fit: cover; display: block; }
     .hero-body { padding: 14px 16px; background: #fff; }
     .hero-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .tag {
@@ -94,7 +90,6 @@
     .hero-title { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
     .hero-sub { margin: 0; font-size: 13px; color: var(--sub); }
 
-    /* Swap Switch */
     .swap-bar {
       background: var(--card);
       border: 1px solid var(--line);
@@ -118,7 +113,6 @@
     }
     .switch.on::after { transform: translateX(18px); }
 
-    /* Day Pills */
     .day-pills {
       display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
       margin-bottom: 12px;
@@ -133,12 +127,9 @@
     }
     .day-pill .d-num { display: block; font-size: 13px; font-weight: 700; color: var(--ink); }
     .day-pill .d-date { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; }
-    .day-pill.active {
-      background: var(--ink); border-color: var(--ink);
-    }
+    .day-pill.active { background: var(--ink); border-color: var(--ink); }
     .day-pill.active .d-num, .day-pill.active .d-date { color: #fff; }
 
-    /* Cards */
     .card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -147,7 +138,7 @@
       margin-bottom: 12px;
     }
     .card-pad { padding: 15px 16px; }
-    .card-media { width: 100%; height: 185px; object-fit: cover; display: block; }
+    .card-media { width: 100%; height: 190px; object-fit: cover; display: block; }
     .card-head {
       display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
       margin-bottom: 8px;
@@ -155,24 +146,22 @@
     .card-title { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.2px; }
     .card-lead { margin: 0 0 12px; font-size: 13.5px; color: var(--sub); }
 
-    /* Timeline */
     .timeline { display: flex; flex-direction: column; gap: 12px; }
     .step {
-      display: grid; grid-template-columns: 52px 1fr; gap: 10px;
+      display: grid; grid-template-columns: 54px 1fr; gap: 10px;
       align-items: start;
       padding-top: 12px;
       border-top: 1px solid var(--line);
     }
     .step:first-child { padding-top: 0; border-top: none; }
     .step-time {
-      font-size: 12.5px; font-weight: 700; color: var(--accent);
+      font-size: 12px; font-weight: 700; color: var(--accent);
       background: var(--accent-soft);
       padding: 3px 0; border-radius: 8px; text-align: center;
     }
     .step-body h4 { margin: 0 0 2px; font-size: 14.5px; font-weight: 700; }
     .step-body p { margin: 0; font-size: 13px; color: var(--sub); }
 
-    /* Action Row */
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
@@ -183,7 +172,6 @@
     .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
     .btn.soft { background: var(--accent-soft); color: var(--accent); border-color: #BAE6FD; }
 
-    /* Collapsible Details */
     details {
       margin-top: 12px;
       background: var(--bg);
@@ -202,7 +190,6 @@
     .details-body { margin-top: 8px; font-size: 13px; color: var(--sub); }
     .details-body p { margin: 4px 0; }
 
-    /* Weather Night Picker */
     .weather-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .w-btn {
       background: var(--card); border: 1.5px solid var(--line);
@@ -214,7 +201,6 @@
     .w-btn span { font-size: 11.5px; color: var(--muted); }
     .w-btn.active { border-color: var(--accent); background: var(--accent-soft); }
 
-    /* Taxi Cards */
     .taxi-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 12px 0; border-top: 1px solid var(--line);
@@ -223,10 +209,7 @@
     .taxi-cn { font-size: 14px; font-weight: 700; }
     .taxi-jp { font-size: 12.5px; color: var(--sub); margin-top: 2px; }
 
-    /* Budget */
-    .budget-hero {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
-    }
+    .budget-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .b-box {
       background: var(--bg); border: 1px solid var(--line);
       border-radius: 14px; padding: 12px;
@@ -239,9 +222,7 @@
     }
     .b-row:first-child { border-top: none; padding-top: 0; }
 
-    /* Checklist */
     .progress-wrap { margin-bottom: 12px; }
-    .progress-top { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--sub); margin-bottom: 6px; }
     .progress-bar { height: 7px; background: var(--line); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; background: var(--green); width: 0%; transition: 0.25s; }
     .chk-item {
@@ -259,7 +240,6 @@
     .chk-txt strong { display: block; font-size: 14px; font-weight: 600; }
     .chk-txt span { font-size: 12px; color: var(--muted); }
 
-    /* Bottom Nav */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
       background: rgba(255, 255, 255, 0.95);
@@ -280,7 +260,6 @@
     .nav-btn .ico { font-size: 18px; line-height: 1.1; }
     .nav-btn.active { color: var(--ink); background: var(--bg); }
 
-    /* Toast & Big Driver Modal */
     .toast {
       position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(16px);
       background: var(--ink); color: #fff; font-size: 13px; font-weight: 600;
@@ -299,7 +278,7 @@
       background: #fff; border-radius: 22px; padding: 24px 20px;
       width: 100%; max-width: 420px; text-align: center;
     }
-    .modal-jp { font-size: 24px; font-weight: 800; line-height: 1.35; margin: 10px 0 8px; color: var(--ink); }
+    .modal-jp { font-size: 23px; font-weight: 800; line-height: 1.35; margin: 10px 0 8px; color: var(--ink); }
     .modal-addr { font-size: 14px; color: var(--sub); margin-bottom: 18px; }
   </style>
 </head>
@@ -316,24 +295,25 @@
   <!-- PANEL 1: 行程 -->
   <section id="panel-plan" class="panel active">
     <div class="hero">
-      <img src="./assets/hero.jpg" alt="札幌雪景清晨" />
+      <img src="./assets/hero.jpg" alt="札幌冬景" />
       <div class="hero-body">
         <div class="hero-tags">
           <span class="tag green">Forza 25㎡ 连住</span>
-          <span class="tag blue">每天一个主角</span>
-          <span class="tag">零早起跟团</span>
+          <span class="tag blue">白须瀑布</span>
+          <span class="tag">小樽</span>
+          <span class="tag">札幌约会</span>
         </div>
-        <h2 class="hero-title">玻璃金字塔 · 小樽 · 丰平峡</h2>
-        <p class="hero-sub">住札幌站地下通道旁，不换酒店、不赶大巴，把夜景留给天气最好的一晚。</p>
+        <h2 class="hero-title">白须瀑布 · 小樽 · 札幌约会日</h2>
+        <p class="hero-sub">不去动物园、不赶大巴团，周日自由逛甜品古着相机，丰平峡温泉留作一键备选。</p>
       </div>
     </div>
 
     <div class="swap-bar">
       <div class="swap-text">
-        <strong>D2 ↔ D4 顺序切换</strong>
-        <span id="swap-desc">当前：周五莫埃来沼 / 周日丰平峡（周日弹性缓冲）</span>
+        <strong>D4 周日方案切换</strong>
+        <span id="swap-desc">当前：主线 · 札幌甜品 / 古着 / 中古相机约会日</span>
       </div>
-      <button id="swap-toggle" class="switch" aria-label="切换周五与周日行程"></button>
+      <button id="swap-toggle" class="switch" aria-label="切换周日为丰平峡温泉备选"></button>
     </div>
 
     <div class="day-pills" id="day-pills"></div>
@@ -344,30 +324,30 @@
   <section id="panel-weather" class="panel">
     <div class="card card-pad">
       <div class="card-head">
-        <h2 class="card-title">夜景只看一次 · 看天决策</h2>
+        <h2 class="card-title">夜景不硬塞 · 看天选一次</h2>
         <span class="tag blue">实时切换</span>
       </div>
-      <p class="card-lead">点击当晚实际天气，直接看去哪最值、不花冤枉钱。</p>
-      <div class="weather-grid" id="weather-grid">
-        <button class="w-btn active" data-w="fri">
-          <span class="w-ico">☀️</span>
-          <strong>周五晴朗无风</strong>
-          <span>能见度极佳</span>
-        </button>
-        <button class="w-btn" data-w="sat">
+      <p class="card-lead">点击当晚实际天气，直接决定去哪看、不花冤枉钱。</p>
+      <div class="weather-grid">
+        <button class="w-btn active" data-w="sat">
           <span class="w-ico">✨</span>
           <strong>周六小樽清透</strong>
-          <span>港城无雾雪</span>
+          <span>缆车正常运营</span>
+        </button>
+        <button class="w-btn" data-w="canal">
+          <span class="w-ico">🏮</span>
+          <strong>周六云低风大</strong>
+          <span>留运河看蓝灯</span>
         </button>
         <button class="w-btn" data-w="wind">
-          <span class="w-ico">💨</span>
-          <strong>风大但视野好</strong>
-          <span>怕冷或缆车停</span>
+          <span class="w-ico">🏙️</span>
+          <strong>札幌视野不错</strong>
+          <span>室内暖气看全城</span>
         </button>
         <button class="w-btn" data-w="snow">
           <span class="w-ico">🌨️</span>
           <strong>暴雪能见度差</strong>
-          <span>白茫茫一片</span>
+          <span>省门票去吃喝</span>
         </button>
       </div>
       <div id="weather-result" style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;"></div>
@@ -375,20 +355,20 @@
 
     <div class="card card-pad">
       <h3 class="card-title" style="font-size:15.5px;margin-bottom:8px;">暴雪天室内避险动线</h3>
-      <p class="card-lead" style="margin-bottom:10px;">札幌核心区地下通道几乎全连通，大雪天照样舒舒服服逛一天。</p>
+      <p class="card-lead" style="margin-bottom:10px;">札幌核心区地下通道几乎全连通，大雪天照样轻松逛完 D4 所有点。</p>
       <div class="timeline">
         <div class="step">
           <div class="step-time">路线</div>
           <div class="step-body">
-            <h4>札幌站 → 大丸 → 地下步行空间 → 大通 → 狸小路</h4>
-            <p>Forza 就在地下通道 19/21 号口旁，出入口几乎不踩雪。</p>
+            <h4>札幌站 → 大丸 → 地下步行空间 → 三越 → 狸小路</h4>
+            <p>Forza 就在地下通道 19/21 号口旁，逛帕菲、相机、古着、AOAO 全在室内/拱廊。</p>
           </div>
         </div>
         <div class="step">
-          <div class="step-time">去处</div>
+          <div class="step-time">备选</div>
           <div class="step-body">
-            <h4>SCARTS 艺术展 · 大丸地下美食 · 狸小路 7 丁目</h4>
-            <p>避开 1–5 丁目药妆人海，7 丁目复古拱廊多为本地小酒馆。</p>
+            <h4>免费 SCARTS 索尼《OPTICAL DRIFT》展</h4>
+            <p>不想买 AOAO 门票时的优质室内替代，就在大通附近。</p>
           </div>
         </div>
       </div>
@@ -399,37 +379,30 @@
   <section id="panel-logistics" class="panel">
     <div class="card card-pad">
       <div class="card-head">
-        <h2 class="card-title">1/21 凌晨赴港红线</h2>
+        <h2 class="card-title">1/21 去程 & 1/25 返程</h2>
         <span class="tag amber">07:30 截载</span>
       </div>
-      <p class="card-lead">香港航空 HX690（08:30 起飞 · T2 Q 区），23kg 托运须 07:30 前办完。</p>
+      <p class="card-lead">香港航空 HX690（08:30 起飞 · T2 Q 区），目标提前 3 小时抵港，托运须 07:30 前办完。</p>
       <div class="timeline">
         <div class="step">
           <div class="step-time">03:45</div>
           <div class="step-body">
-            <h4>宝安出发打车（最晚 04:00）</h4>
-            <p>沙井/福永最晚 03:40；提前 48h 办网上值机（07:00 前截止）。</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-time">04:45</div>
-          <div class="step-body">
-            <h4>永东直通车（福田南路 38 号广银大厦）</h4>
-            <p>过皇岗直达香港机场；06:10 班次太晚不要碰。</p>
+            <h4>宝安打车 → 04:45 永东直通车（广银大厦）</h4>
+            <p>最晚 04:00 出门（沙井/福永 03:40）；提前 48h 办网上值机。</p>
           </div>
         </div>
         <div class="step">
           <div class="step-time">08:30</div>
           <div class="step-body">
-            <h4>HX690 香港 → 14:20 新千岁（58A / 58C）</h4>
-            <p>落地搭 JR 快速 Airport（37 分）直达札幌站。</p>
+            <h4>HX690 HKG T2 → 14:20 新千岁（58A / 58C）</h4>
+            <p>落地搭 JR 快速 Airport 到札幌（1,230 日元/人，约 37 分）。</p>
           </div>
         </div>
         <div class="step">
           <div class="step-time">1/25</div>
           <div class="step-body">
-            <h4>HX691 15:20 新千岁 → 20:40 HKG T1（58H / 58K）</h4>
-            <p>10:30 退房提前去机场国内线扫货吃拉面，13:00 办托运。</p>
+            <h4>10:30 退房 → 15:20 HX691 → 20:40 HKG T1</h4>
+            <p>12:20 前到新千岁先值机托运，再逛国内线吃拉面；返深永东按落地选班（22:00 候选，午夜后选 1/26）。</p>
           </div>
         </div>
       </div>
@@ -467,19 +440,19 @@
         </div>
         <div class="b-box">
           <span>预计总计（含10%机动）</span>
-          <strong>¥17,160</strong>
+          <strong>¥17,820</strong>
         </div>
       </div>
       <div>
         <div class="b-row"><span>往返机票（港航含23kg托运）</span><strong>¥6,416</strong></div>
         <div class="b-row"><span>Forza 25㎡ 双床 4晚</span><strong>¥4,229</strong></div>
         <div class="b-row"><span>酒店宿泊税（到店付 2,400 JPY）</span><span>¥99</span></div>
-        <div class="b-row"><span>城际交通 & 机场快线 & 巴士</span><span>¥1,050</span></div>
-        <div class="b-row"><span>5天双人餐饮 & 咖啡甜品</span><span>¥3,200</span></div>
-        <div class="b-row"><span>温泉 / 门票 / 租雪橇 / 夜景</span><span>¥606</span></div>
-        <div class="b-row"><span>基础小计</span><strong>¥15,600</strong></div>
+        <div class="b-row"><span>JR（机场/美瑛旭川/小樽）+ 巴士</span><span>¥1,750</span></div>
+        <div class="b-row"><span>5天双人餐饮 & 帕菲甜品</span><span>¥3,200</span></div>
+        <div class="b-row"><span>旧邮船 / 天狗山或AOAO门票</span><span>¥506</span></div>
+        <div class="b-row"><span>基础小计</span><strong>¥16,200</strong></div>
       </div>
-      <p style="margin:10px 0 0;font-size:12px;color:var(--muted);">* 未扣除离港退税潜在返还（HKD 400 ≈ ¥341），不含大额购物。</p>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--muted);">* 未扣除离港退税潜在返还（HKD 400 ≈ ¥341），不含古着/相机购物。</p>
     </div>
 
     <div class="card card-pad">
@@ -495,7 +468,6 @@
   </section>
 </div>
 
-<!-- Bottom Navigation -->
 <nav class="bottom-nav">
   <div class="nav-inner">
     <button class="nav-btn active" data-tab="plan"><span class="ico">🗓️</span>行程</button>
@@ -526,75 +498,93 @@ const DAYS_BASE = {
     img: null,
     badge: '抵达适应',
     title: '抵达札幌 · 轻装入冬',
-    lead: '凌晨早起赶机辛苦，落地直奔酒店歇脚，晚上吃顿热乎的早睡。',
+    lead: '凌晨早起赶机辛苦，落地直奔酒店歇脚，晚上吃碗汤咖喱或拉面早睡。',
     steps: [
-      ['04:45', '永东大巴赴港 → 08:30 HX690', '07:30 截载，务必提前办网上值机。'],
-      ['14:20', '落地新千岁 → JR 快速 Airport', '37 分钟直达札幌站，走地下通道去 Forza。'],
-      ['16:30', 'Forza 25㎡ 办理入住歇脚', '大堂有免费热咖啡/热巧，先换防滑鞋。'],
-      ['18:30', '晚餐：成吉思汗烤羊肉 / 汤咖喱', '避开网红排长队店，吃饱早点回房休息。']
+      ['04:45', '永东大巴赴港 → 08:30 HX690', '提前 3 小时到香港机场 T2，07:30 截载，务必提前网上值机。'],
+      ['14:20', '落地新千岁 → JR 快速 Airport', '单程 1,230 日元/人，约 37 分直达札幌站。'],
+      ['16:30', 'Forza 25㎡ 入住歇脚', '走地下通道直达，大堂有免费热咖啡/热巧。'],
+      ['18:30', '晚餐：汤咖喱或味噌拉面', '第一晚不排景点，吃饱早点休息蓄力。']
     ],
     map: 'https://www.google.com/maps/search/?api=1&query=Hotel+Forza+Sapporo+Station',
     driver: ['ホテルフォルツァ札幌駅前', '北海道札幌市中央区北3条西2丁目1-1']
   },
-  moere: {
-    img: './assets/moerenuma.jpg?v=2',
-    badge: 'SIAF 2027 · 免费展',
-    title: '主角：莫埃来沼玻璃金字塔',
-    lead: '野口勇极简雪原 + 三年一届札幌国际艺术节《GLACIER》国内首展，租雪橇滑粉雪山。',
+  d2: {
+    num: 'D2', date: '1/22 五',
+    img: './assets/shirahige.jpg',
+    badge: '白须瀑布 + 旭川晚饭',
+    title: '美瑛白须瀑布 · 旭川酱油拉面',
+    lead: '09:00 稳妥出发，在旭川留足 68 分钟换乘；只看白须瀑布不硬塞青池，回程顺吃梅光轩。',
     steps: [
-      ['09:30', '自然醒 · 地铁东丰线转公交 / 打车', '周五无艺术节免费接驳车（环状通东站转公交或直接打车约 20 分）。'],
-      ['11:00', '玻璃金字塔看《GLACIER》时装展', '中里唯马 + 瑞士 fragmentin 雪景新作，室内暖气极出片。'],
-      ['13:00', '租雪橇爬莫埃来山滑粉雪', '1 楼商店 600 日元/3 小时（300 日元为雪靴价，16:00 截止还）。'],
-      ['17:00', '回市区 · 看天决定是否上藻岩山夜景', '晴朗无风去藻岩山；风大/起雪换酒店旁 T38 或逛狸小路 7 丁目。']
+      ['09:00', '札幌 → 10:25 旭川 → 11:33 富良野线', '留足 68 分钟防雪天晚点：准点就出旭川站南口看雪买咖啡，12:07 到美瑛。'],
+      ['12:15', '美瑛站附近午饭 · 排队搭 13:45 巴士', '早点去站牌排队防满载，14:11 抵白金温泉，走蓝河桥看白须瀑布与蓝色美瑛川。'],
+      ['15:46', '回程巴士 → 约 16:14 到美瑛站', '顺接 16:28 JR（17:01 到旭川）；巴士慢了别跑，坐 17:39 → 18:19。'],
+      ['17:15', '旭川梅光轩酱油拉面 + 站前灯饰', '吃完逛平和通步行街，搭 19:00 → 20:25 特急回札幌（慢一班选 20:00 → 21:25）。']
     ],
-    map: 'https://www.google.com/maps/search/?api=1&query=Moerenuma+Park+Glass+Pyramid',
-    driver: ['モエレ沼公園 ガラスのピラミッド', '北海道札幌市東区モエレ沼公園1-1'],
-    extraLink: ['SIAF 2027 官网', 'https://siaf.jp/2027/venue/moerenuma-park/'],
-    backup: '不想转公交可平替：宫之森「本乡新雕刻美术馆」1/22–24 限定雪雕展（免预约）+ 北海道神宫雪林 + 六花亭神宫茶屋现烤麻薯。'
+    map: 'https://www.google.com/maps/search/?api=1&query=Shirahige+Waterfall+Biei',
+    driver: ['白ひげの滝（白金温泉）', '北海道上川郡美瑛町白金'],
+    extraLink: ['白须瀑布官网', 'https://www.biei-hokkaido.jp/ja/facility/shirahige-waterfalls'],
+    backup: '① 冬天青池多冻着覆雪且 16:35 巴士易满载，直接 15:46 回美瑛最稳；② 旭川梅光轩招牌是酱油拉面（山头火为盐味），大黑屋烤羊肉仅时间充裕时备选，不拿排队赌火车。'
   },
   d3: {
     num: 'D3', date: '1/23 六',
     img: './assets/otaru.jpg',
     badge: '1/23 限定手作',
-    title: '主角：小樽百年老楼 + 北运河',
-    lead: '砍掉改修中的余市，把一整天留给小樽：避开堺町人海，做一次百年古建箔押手工。',
+    title: '小樽北运河 · 百年老楼箔押',
+    lead: '专心玩小樽，不必硬逛完堺町商业街；14:00 亲手做金唐革纸箔押，傍晚看天决定是否上天狗山。',
     steps: [
-      ['10:00', 'JR 快速直达小樽（约 35 分）', '不用早起，随到随走不锁车次。'],
-      ['11:30', '旧手宫线雪道 + 本地午餐', '逛安静老街，吃碗海鲜或找家昭和老咖啡馆歇脚。'],
-      ['14:00', '旧日本邮船小樽支店 · 金唐革纸箔押', '14:00–15:30，仅收 300 日元门票免预约，亲手做雕花金箔压印。'],
-      ['15:30', '北运河 → 主运河蓝调点灯', '拍旧仓库与系泊小船；天清透则上天狗山看港城入夜。']
+      ['10:00', 'JR 快速直达小樽（约 35 分）', '睡醒出门，找家本地小馆吃午饭，先逛安静的北运河。'],
+      ['14:00', '旧日本邮船小樽支店 · 金唐革纸箔押', '14:00–15:30，成人 300 日元门票就能参加，免预约。'],
+      ['15:45', '傍晚二选一：天狗山 OR 蓝色运河', '天清缆车正常就上天狗山（往返 2,000 日元）；云低风大沿北运河走回主运河看蓝灯（亮至 22:30）。']
     ],
     map: 'https://www.google.com/maps/search/?api=1&query=Former+NYK+Otaru+Branch',
     driver: ['旧日本郵船株式会社小樽支店', '北海道小樽市色内3丁目7-8'],
     extraLink: ['天狗山缆车', 'https://tenguyama.ckk.chuo-bus.co.jp/hours-and-fees/'],
-    backup: '天狗山若起风雪视线差，不必花缆车票，直接沿运河散步吃小樽寿司或回札幌吃味噌拉面/夜宵圣代。'
+    backup: '旧邮船 1/23 活动无需预约，300 日元门票直接入场；主运河蓝灯日落即亮到 22:30，不必在冷风里久等。'
   },
-  onsen: {
-    img: './assets/onsen.jpg?v=3',
-    badge: '半天泡汤 + 缓冲',
-    title: '主角：丰平峡雪中露天温泉',
-    lead: '睡够再出门，不拼其他郊区点。大雪露天泡真源泉 + 印度咖喱馕，下午回市区慢慢逛。',
+  d4_main: {
+    num: 'D4', date: '1/24 日',
+    img: './assets/sapporo_date.jpg',
+    badge: '札幌约会日',
+    title: '帕菲 · 中古相机 · 古着 · AOAO',
+    lead: '睡够再出门的市区约会日，全在地下街与拱廊串联范围，冷天雪天都不怕。',
     steps: [
-      ['09:00', '自然醒 · 酒店附近轻松吃早午餐', '不赶早班车，把体力彻底补满。'],
-      ['10:30', '河童号巴士直达丰平峡（约 75 分）', '提前确认巴士退改政策；暴雪停运则切室内逛街。'],
-      ['12:00', '现烤印度咖喱馕 + 雪地露天温泉', '现场买入浴票（约 1,000 日元，建议备点现金），大雪泡热汤绝配。'],
-      ['16:30', '回札幌市区 · 逛相机店 / 大丸补货', '晚餐自由选烤肉、寿司或本地居酒屋，收拾行李。']
+      ['13:00', '帕菲佐藤（海盐焦糖开心果帕菲）', '本店不预约，排太久立刻换六花亭札幌本店吃 300 日元雪こん芝士夹心。'],
+      ['14:30', '三越本馆 7F 中古相机（10:00–19:00）', 'Camera Collection 专营胶片/数码/中画幅二手相机与镜头。'],
+      ['16:00', '狸小路 7 丁目 BIG TIME 三层古着', '1F/2F/B1F 超大空间（11:30–21:30），顺路可扫狸小路 3/4 丁目 2nd STREET。'],
+      ['19:00', 'AOAO 水族馆（可选）或自由晚餐', '看水母与雪景投影（2,200 日元，最晚 21:00 入馆）；不想买票换免费 SCARTS 索尼展。']
+    ],
+    map: 'https://www.google.com/maps/search/?api=1&query=BIG+TIME+Sapporo+Tanukikoji',
+    driver: ['BIG TIME 札幌（狸小路7丁目）', '北海道札幌市中央区南2条西7丁目'],
+    extraLink: ['AOAO 官网', 'https://aoao-sapporo.blue/actoflove26-27/'],
+    backup: '如果这天突然特别想泡雪地露天温泉，点页面上方「D4 周日方案切换」开关，就能一键切回丰平峡温泉半日攻略。'
+  },
+  d4_onsen: {
+    num: 'D4', date: '1/24 日',
+    img: './assets/onsen.jpg?v=3',
+    badge: '温泉备选方案',
+    title: '备选：丰平峡雪中露天温泉半日',
+    lead: '睡够再出门，泡真源泉雪地大露天池 + 吃现烤印度咖喱馕，下午回市区逛相机与古着。',
+    steps: [
+      ['09:30', '自然醒 · 札幌站附近吃早午餐', '不赶早班车，先确认河童号运行状态。'],
+      ['10:30', '河童号巴士直达丰平峡（约 75 分）', '提前看好巴士退改规则；暴雪停运直接切回市区约会主线。'],
+      ['12:00', '现烤印度咖喱馕 + 雪地露天温泉', '现场买入浴票（约 1,000 日元），漫天大雪泡热汤。'],
+      ['16:30', '回市区逛三越相机店 / BIG TIME 古着', '晚上自由吃烤肉、寿司或本地居酒屋。']
     ],
     map: 'https://www.google.com/maps/search/?api=1&query=Hoheikyo+Onsen',
     driver: ['豊平峡温泉', '北海道札幌市南区定山渓608-2'],
-    backup: '若前两天遇暴雪漏掉小樽或实在太累，这天可随时切换为纯市区漫游/补救日。'
+    backup: '丰平峡温泉与餐厅支持现金/刷卡/扫码，建议仍备少量日币现金以防信号不佳。'
   },
   d5: {
     num: 'D5', date: '1/25 一',
     img: null,
     badge: '轻松返程',
-    title: '新千岁机场扫货 · 返港',
-    lead: '新千岁国内线本身就是北海道最大伴手礼与美食中心，提前到机场最稳。',
+    title: '退房 · 新千岁扫货返深',
+    lead: '早上不加景点，先到机场办好托运值机，再用余量去国内航站楼吃拉面买手信。',
     steps: [
-      ['10:30', 'Forza 退房（11:00 前）', '坐 JR 快速 Airport 前往新千岁机场。'],
-      ['11:30', '国内线航站楼扫货 + 吃拉面/冰淇淋', '买齐六花亭、LeTAO、白色恋人等限定手信。'],
-      ['13:00', '国际线值机托运 + 过安检', '留足冬季机场排队时间。'],
-      ['15:20', 'HX691 返程 → 20:40 抵达香港 T1', '过关回深圳，旅程圆满结束。']
+      ['10:30', 'Forza 退房 · 11:00 前后搭 JR', '目标 12:20 前抵达新千岁机场。'],
+      ['12:30', '先办国际线托运值机 → 逛国内线', '吃拉面、冰淇淋，补齐六花亭/LeTAO 等手信。'],
+      ['15:20', 'HX691 返程 → 20:40 抵达香港 T1', '座位 58H / 58K。'],
+      ['22:00', '永东跨境巴士回皇岗（按落地选班）', '22:00 为候选不写死；若选更晚班次，午夜后日期注意选 1/26。']
     ],
     map: 'https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport',
     driver: ['新千歳空港 国際線ターミナル', '北海道千歳市美々']
@@ -602,78 +592,74 @@ const DAYS_BASE = {
 };
 
 const WEATHER_DATA = {
-  fri: {
-    title: '首选：藻岩山夜景（日本新三大夜景）',
-    desc: '晴朗无风时俯瞰纯白雪城万家灯火最震撼。坐札幌市电到「ロープウェイ入口」转免费接驳车搭缆车上山。',
-    map: 'https://www.google.com/maps/search/?api=1&query=Mt.+Moiwa+Ropeway',
-    link: ['藻岩山官网', 'https://mt-moiwa.jp/guide/']
-  },
   sat: {
-    title: '首选：小樽天狗山（港城雪夜）',
-    desc: '周六逛完北运河若天空清透，直接从小樽站搭巴士上天狗山看港口与雪城入夜，一趟顺路解决夜景。',
+    title: '周六首选：小樽天狗山夜景',
+    desc: '天空清透、缆车正常运营时，俯瞰雪中小樽港与万家灯火极美（往返 2,000 日元/人），和小樽行程无缝顺路。',
     map: 'https://www.google.com/maps/search/?api=1&query=Otaru+Tenguyama+Ropeway',
     link: ['天狗山官网', 'https://tenguyama.ckk.chuo-bus.co.jp/hours-and-fees/']
   },
+  canal: {
+    title: '周六稳妥版：小樽蓝色运河',
+    desc: '山顶云低或风大别硬上山，沿北运河慢慢走回主运河看蓝灯（日落亮至 22:30），免费且出片。',
+    map: 'https://www.google.com/maps/search/?api=1&query=Otaru+Canal',
+    link: ['蓝色运河信息', 'https://otaru.gr.jp/citizen/winter-bluecanal-2026']
+  },
   wind: {
-    title: '平替：JR Tower T38 展望室',
-    desc: '风大太冷或山顶缆车停运时，直接走去 Forza 旁边的 JR Tower 38 楼，室内暖气喝热饮看 360° 雪夜全城。',
+    title: '札幌备选：JR Tower T38 展望室',
+    desc: '不想吹冷风又想看城市夜景，直接走去 Forza 旁边的 JR Tower 38 楼，室内暖气俯瞰雪夜全城。',
     map: 'https://www.google.com/maps/search/?api=1&query=JR+Tower+Observatory+T38',
     link: ['T38 官网', 'https://www.jr-tower.com/t38_info']
   },
   snow: {
-    title: '果断省门票！留市区吃喝或泡澡',
-    desc: '暴雪能见度差时上山只能看白墙。把门票钱省下来去狸小路 7 丁目喝一杯，或吃一份札幌特色夜宵圣代。',
-    map: 'https://www.google.com/maps/search/?api=1&query=Tanukikoji+7+Sapporo',
+    title: '大雪视线差：省门票去吃喝 / 逛 AOAO',
+    desc: '能见度差上山只能看白墙，果断省门票，去狸小路吃顿好的或钻进室内逛 AOAO 水族馆。',
+    map: 'https://www.google.com/maps/search/?api=1&query=AOAO+SAPPORO',
     link: null
   }
 };
 
 const TAXI_CARDS = [
   ['Forza 札幌站酒店', 'ホテルフォルツァ札幌駅前', '札幌市中央区北3条西2丁目1-1'],
-  ['莫埃来沼 玻璃金字塔', 'モエレ沼公園 ガラスのピラミッド', '札幌市東区モエレ沼公園1-1'],
+  ['白须瀑布（白金温泉）', '白ひげの滝（白金温泉）', '上川郡美瑛町白金'],
+  ['旭川 梅光轩拉面', '旭川ラーメン 梅光軒 本店', '旭川市2条通8丁目 買物公園ピアザビルB1F'],
   ['旧日本邮船小樽支店', '旧日本郵船株式会社小樽支店', '小樽市色内3丁目7-8'],
-  ['丰平峡温泉', '豊平峡温泉', '札幌市南区定山渓608-2'],
-  ['藻岩山缆车站', '藻岩山ロープウェイ山麓駅', '札幌市中央区伏見5丁目3-7']
+  ['BIG TIME 狸小路7丁目', 'BIG TIME 札幌（狸小路7丁目）', '札幌市中央区南2条西7丁目'],
+  ['丰平峡温泉（备选）', '豊平峡温泉', '札幌市南区定山渓608-2']
 ];
 
 const CHECKLIST = [
   ['永东 04:45 跨境大巴票', '确认上车点：福田南路38号广银大厦'],
   ['港航网上值机（起飞前 48h）', '最晚 07:00 前完成，到 T2 直接托运'],
-  ['丰平峡「河童号」巴士确认', '购票前确认退改期限，保留灵活度'],
+  ['临行复核 1/22 JR 时刻与指定席', '确认 09:00 札幌→旭川 & 19:00/20:00 回程'],
   ['Visit Japan Web 提前填报', '截屏保存入境与海关二维码'],
-  ['防滑雪地靴 + 便携冰爪', '札幌路面结冰极滑，必备'],
-  ['帽子、防水手套、围巾、暖宝宝', '莫埃来沼滑雪橇 & 看夜景很抗冻'],
-  ['日币现金（约 15,000–20,000 JPY）', '丰平峡/旧邮船/租雪橇/小店备用'],
+  ['防滑雪地靴 + 便携冰爪', '美瑛白须瀑布与小樽坡道必备'],
+  ['帽子、防水手套、围巾、暖宝宝', '蓝河桥风大，拍照护手很重要'],
+  ['日币现金（约 15,000–20,000 JPY）', '美瑛巴士、旧邮船、小馆备用'],
   ['日本 eSIM / 流量卡 + 充电宝', '低温掉电快，随身带充电宝']
 ];
 
-let swapped = localStorage.getItem('hk27_swap') === '1';
-let activeDay = 1; // 0..4
+let useOnsen = localStorage.getItem('hk27_d4_onsen') === '1';
+let activeDay = 1;
 let checked = JSON.parse(localStorage.getItem('hk27_chk') || '[]');
 
 function getDays() {
-  const d2 = swapped
-    ? { ...DAYS_BASE.onsen, num: 'D2', date: '1/22 五', badge: '工作日人少泡汤' }
-    : { ...DAYS_BASE.moere, num: 'D2', date: '1/22 五' };
-  const d4 = swapped
-    ? { ...DAYS_BASE.moere, num: 'D4', date: '1/24 日', badge: 'SIAF 周末免费直达车',
-        steps: [
-          ['09:30', '自然醒 · 蹭 SIAF 周末免费接驳车', '周六/周日从 SCARTS 有免费直达巴士去莫埃来沼，免转公交！'],
-          ...DAYS_BASE.moere.steps.slice(1)
-        ] }
-    : { ...DAYS_BASE.onsen, num: 'D4', date: '1/24 日' };
-  return [DAYS_BASE.d1, d2, DAYS_BASE.d3, d4, DAYS_BASE.d5];
+  return [
+    DAYS_BASE.d1,
+    DAYS_BASE.d2,
+    DAYS_BASE.d3,
+    useOnsen ? DAYS_BASE.d4_onsen : DAYS_BASE.d4_main,
+    DAYS_BASE.d5
+  ];
 }
 
 function renderDays() {
   const days = getDays();
-  document.getElementById('swap-toggle').classList.toggle('on', swapped);
-  document.getElementById('swap-desc').textContent = swapped
-    ? '当前：周五丰平峡（人少）/ 周日莫埃来沼（蹭 SIAF 免费车）'
-    : '当前：周五莫埃来沼 / 周日丰平峡（周日弹性缓冲）';
+  document.getElementById('swap-toggle').classList.toggle('on', useOnsen);
+  document.getElementById('swap-desc').textContent = useOnsen
+    ? '当前：备选 · 丰平峡雪地露天温泉半日（可随时切回）'
+    : '当前：主线 · 札幌甜品 / 古着 / 中古相机约会日';
 
-  const pills = document.getElementById('day-pills');
-  pills.innerHTML = days.map((d, i) => `
+  document.getElementById('day-pills').innerHTML = days.map((d, i) => `
     <button class="day-pill ${i === activeDay ? 'active' : ''}" onclick="selectDay(${i})">
       <span class="d-num">${d.num}</span>
       <span class="d-date">${d.date}</span>
@@ -720,13 +706,13 @@ function renderDays() {
 function selectDay(i) { activeDay = i; renderDays(); }
 
 document.getElementById('swap-toggle').addEventListener('click', () => {
-  swapped = !swapped;
-  localStorage.setItem('hk27_swap', swapped ? '1' : '0');
+  useOnsen = !useOnsen;
+  localStorage.setItem('hk27_d4_onsen', useOnsen ? '1' : '0');
+  activeDay = 3;
   renderDays();
-  showToast(swapped ? '已切换：周五丰平峡 / 周日免费车去莫埃来沼' : '已恢复：周五莫埃来沼 / 周日丰平峡');
+  showToast(useOnsen ? 'D4 已切换为：丰平峡温泉备选' : 'D4 已切回：札幌约会主线');
 });
 
-// Weather picker
 function renderWeather(key) {
   const w = WEATHER_DATA[key];
   document.getElementById('weather-result').innerHTML = `
@@ -746,7 +732,6 @@ document.querySelectorAll('.w-btn').forEach(btn => {
   });
 });
 
-// Taxi list
 document.getElementById('taxi-list').innerHTML = TAXI_CARDS.map(t => `
   <div class="taxi-item">
     <div>
@@ -757,10 +742,8 @@ document.getElementById('taxi-list').innerHTML = TAXI_CARDS.map(t => `
   </div>
 `).join('');
 
-// Checklist
 function renderChecklist() {
-  const list = document.getElementById('chk-list');
-  list.innerHTML = CHECKLIST.map((item, idx) => {
+  document.getElementById('chk-list').innerHTML = CHECKLIST.map((item, idx) => {
     const done = checked.includes(idx);
     return `
       <div class="chk-item ${done ? 'done' : ''}" onclick="toggleChk(${idx})">
@@ -781,7 +764,6 @@ function toggleChk(idx) {
   renderChecklist();
 }
 
-// Bottom nav
 document.querySelectorAll('.nav-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const tab = btn.dataset.tab;
@@ -791,7 +773,6 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
   });
 });
 
-// Driver modal & copy
 function showDriver(jp, addr) {
   document.getElementById('m-jp').textContent = jp;
   document.getElementById('m-addr').textContent = addr;
@@ -810,7 +791,7 @@ function showToast(msg) {
 }
 
 renderDays();
-renderWeather('fri');
+renderWeather('sat');
 renderChecklist();
 
 if ('serviceWorker' in navigator) {

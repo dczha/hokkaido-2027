@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hokkaido-2027-v7';
+const CACHE_NAME = 'hokkaido-2027-v8';
 const ASSETS = [
   './',
   './index.html',
@@ -6,8 +6,9 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './assets/hero.jpg',
-  './assets/moerenuma.jpg?v=2',
+  './assets/shirahige.jpg',
   './assets/otaru.jpg',
+  './assets/sapporo_date.jpg',
   './assets/onsen.jpg?v=3'
 ];
 
