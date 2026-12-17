@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>北海道 2027 冬 · 5天4晚</title>
-  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#FAFCFE" />
+  <meta name="apple-mobile-web-app-title" content="北海道2027" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="manifest" href="./manifest.json" />
@@ -68,15 +69,6 @@
     .panel.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
-    .hero {
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: var(--card);
-      border: 1px solid var(--line);
-      margin-bottom: 12px;
-    }
-    .hero img { width: 100%; height: 160px; object-fit: cover; display: block; }
-    .hero-body { padding: 14px 16px; background: #fff; }
     .tag {
       font-size: 11px; font-weight: 600;
       padding: 3px 9px; border-radius: 999px;
@@ -86,8 +78,6 @@
     .tag.blue { background: var(--accent-soft); color: var(--accent); border-color: #BAE6FD; }
     .tag.amber { background: var(--amber-soft); color: var(--amber); border-color: #FDE68A; }
     .tag.green { background: var(--green-soft); color: var(--green); border-color: #A7F3D0; }
-    .hero-title { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
-    .hero-sub { margin: 0; font-size: 13px; color: var(--sub); }
 
     .swap-bar {
       background: var(--card);
@@ -346,11 +336,7 @@
     .quick-card summary::after { content: "▾"; }
     .quick-card details[open] summary::after { content: "▴"; }
     .transit-note { font-size: 12px; color: var(--sub); }
-    .footer-note { color: var(--muted); font-size: 12px; margin: 2px 0 0; }
     .nav-btn.active { background: #E9F1F7; color: #1F405B; }
-    .overview .hero { border: 0; margin-bottom: 0; }
-    .overview .hero img { height: 128px; }
-    .overview .hero-title { font-size: 14px; }
     @media (max-width: 360px) {
       .card-pad { padding-inline: 12px; }
       .day-card h2 { font-size: 21px; }
@@ -358,6 +344,41 @@
       .quick-head { gap: 2px 5px; }
       .quick-head h3 { font-size: 13px; }
       .quick-head .btn { padding-inline: 7px; }
+    }
+    /* Safari uses the physical safe edges in both Safari and Home Screen mode. */
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --nav-space: 78px;
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    .app { min-height: 100vh; min-height: 100svh; padding-bottom: calc(var(--nav-space) + var(--safe-bottom)); }
+    .topbar {
+      padding-top: calc(12px + var(--safe-top));
+      padding-left: max(16px, calc(var(--safe-left) + 12px));
+      padding-right: max(16px, calc(var(--safe-right) + 12px));
+    }
+    .panel {
+      padding-left: max(14px, calc(var(--safe-left) + 8px));
+      padding-right: max(14px, calc(var(--safe-right) + 8px));
+      animation: panel-appear .16s ease-out;
+    }
+    @keyframes panel-appear { from { opacity: .94; } to { opacity: 1; } }
+    .bottom-nav {
+      padding-left: max(10px, calc(var(--safe-left) + 6px));
+      padding-right: max(10px, calc(var(--safe-right) + 6px));
+      padding-bottom: calc(8px + var(--safe-bottom));
+    }
+    .toast { bottom: calc(var(--nav-space) + var(--safe-bottom)); overflow-wrap: anywhere; }
+    .day-card .card-media { height: clamp(98px, 32vw, 154px); object-position: 50% 48%; background: #DEEAF1; }
+    .day-card .card-pad { padding-top: 13px; }
+    .modal { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px - var(--safe-top) - var(--safe-bottom)); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .modal-addr, .modal-jp, .manual-copy textarea { -webkit-user-select: text; user-select: text; }
+    .manual-copy { display: block; font-size: 12px; color: #225273; margin: 8px 0; }
+    .manual-copy textarea { display: block; width: 100%; margin-top: 4px; resize: vertical; border: 1px solid #C9DFEE; border-radius: 8px; padding: 8px; color: var(--ink); background: white; font-family: inherit; font-size: 16px; line-height: 1.45; }
+    @media (max-width: 360px) {
+      .panel { padding-left: max(10px, calc(var(--safe-left) + 8px)); padding-right: max(10px, calc(var(--safe-right) + 8px)); }
     }
   </style>
 </head>
@@ -386,15 +407,6 @@
         <div id="day-content"></div>
         <div id="day-pager" class="pager" aria-label="上一天或下一天"></div>
       </div>
-      <aside class="overview">
-        <div class="hero">
-      <img src="./assets/hero.jpg" alt="札幌冬景" />
-      <div class="hero-body">
-        <h2 class="hero-title">札幌 4 晚 · Forza 双床</h2>
-        <p class="footer-note">美瑛看瀑布，小樽逛运河，周日在札幌留白。</p>
-      </div>
-        </div>
-      </aside>
     </div>
   </section>
 
@@ -591,6 +603,7 @@ const DAYS_BASE = {
   d2: {
     num: 'D2', date: '1/22 五',
     img: './assets/shirahige.jpg',
+    photoAlt: '美瑛白须瀑布',
     badge: '雪景主线',
     title: '美瑛 · 白须瀑布',
     lead: '青池、旭川晚饭可跳过。',
@@ -619,6 +632,7 @@ const DAYS_BASE = {
   d3: {
     num: 'D3', date: '1/23 六',
     img: './assets/otaru.jpg',
+    photoAlt: '冬天的小樽运河',
     badge: '北运河散步',
     title: '小樽站 → 北运河 → 旧邮船 → 蓝运河',
     lead: '从北运河进，沿蓝运河收尾。天狗山只替换后半段。',
@@ -637,6 +651,7 @@ const DAYS_BASE = {
   d4_main: {
     num: 'D4', date: '1/24 日',
     img: './assets/sapporo_date.jpg',
+    photoAlt: '札幌冬日街景',
     badge: '札幌慢逛',
     title: '上午留白 · 下午随心挑 1–2 个逛',
     lead: '上午在 Forza 附近吃早午饭；下午选 1–2 项。',
@@ -654,6 +669,7 @@ const DAYS_BASE = {
   d4_onsen: {
     num: 'D4', date: '1/24 日',
     img: './assets/onsen.jpg?v=3',
+    photoAlt: '丰平峡温泉',
     badge: '整块替换方案',
     title: '整块替换：丰平峡雪中露天温泉',
     lead: '替换札幌市区行程。河童号往返先确认预约。',
@@ -777,6 +793,7 @@ function renderDays() {
     `<a class="btn" target="_blank" rel="noopener" href="${url}">${label}</a>`).join('');
   get('day-content').innerHTML = `
     <article class="card day-card" aria-labelledby="day-title">
+      ${cur.img || activeDay === 0 ? `<img class="card-media" src="${cur.img || './assets/hero.jpg'}" alt="${cur.photoAlt || '札幌冬景'}" decoding="async" />` : ''}
       <div class="card-pad">
         <div class="eyebrow">${cur.num} · ${cur.date} · ${cur.badge}</div>
         <h2 id="day-title" tabindex="-1">${cur.title}</h2>
@@ -785,6 +802,9 @@ function renderDays() {
           <section class="quick-card" aria-labelledby="quick-title">
             <div class="quick-head"><h3 id="quick-title">美瑛换乘卡 · 日本时间</h3>
               <button type="button" class="btn" id="copy-connection">复制车次</button></div>
+            <label class="manual-copy" id="connection-manual" hidden>可长按下方文字复制
+              <textarea readonly rows="4" aria-label="美瑛换乘文字"></textarea>
+            </label>
             <dl class="quick-list">${cur.quickCard.slice(0, 3).map(([label, detail]) =>
               `<div><dt>${label}</dt><dd>${detail}</dd></div>`).join('')}</dl>
             <div class="actions">${links}</div>
@@ -803,12 +823,15 @@ function renderDays() {
         </div>
         ${cur.backup ? `<details><summary>备选与避坑</summary><div class="details-body"><p>${cur.backup}</p></div></details>` : ''}
       </div>
-      ${cur.img ? `<img class="card-media" src="${cur.img}" alt="" loading="lazy" />` : ''}
     </article>`;
   get('day-driver').addEventListener('click', () => showDriver(...cur.driver));
   get('copy-connection')?.addEventListener('click', () => copyText(
     ['1/22 美瑛换乘 · 日本时间', ...cur.quickCard.map(q => q.join('：'))].join('\n'),
-    '已复制美瑛换乘卡', '复制失败，可长按文字或截图'));
+    '已复制美瑛换乘卡', () => {
+      const manual = get('connection-manual');
+      manual.hidden = false;
+      return manual.querySelector('textarea');
+    }));
   get('day-pager').innerHTML =
     (activeDay > 0 ? `<button type="button" class="btn" data-day="${activeDay - 1}">← ${DAY_LABELS[activeDay - 1]}</button>` : '') +
     (activeDay < 4 ? `<button type="button" class="btn" data-day="${activeDay + 1}">${DAY_LABELS[activeDay + 1]} →</button>` : '');
@@ -937,30 +960,43 @@ if ('ResizeObserver' in window) new ResizeObserver(sizeTopbar).observe(topbar);
 function showDriver(jp, addr) {
   get('m-jp').textContent = jp;
   get('m-addr').textContent = addr;
-  get('m-copy').onclick = () => copyText(jp + ' ' + addr, '已复制日文地址', '复制失败，请长按地址');
+  get('m-copy').onclick = () => copyText(jp + ' ' + addr, '已复制日文地址', () => get('m-addr'));
   if (!driverDialog.open) driverDialog.showModal();
 }
 get('m-close').addEventListener('click', () => driverDialog.close());
 driverDialog.addEventListener('click', e => { if (e.target === driverDialog) driverDialog.close(); });
 
-async function copyText(value, success, failure) {
+function fallbackCopy(value, success, manualTarget) {
+  const base = driverDialog.open ? driverDialog : document.body;
+  const before = document.activeElement;
+  const field = document.createElement('textarea');
+  field.value = value;
+  field.readOnly = true;
+  field.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px;pointer-events:none;';
+  base.appendChild(field);
+  let copied = false;
   try {
-    await navigator.clipboard.writeText(value);
-    showToast(success);
-  } catch {
-    const base = driverDialog.open ? driverDialog : document.body;
-    const before = document.activeElement;
-    const field = document.createElement('textarea');
-    field.value = value;
-    field.style.cssText = 'position:fixed;left:-9999px;top:0;';
-    base.appendChild(field);
     field.select();
-    let copied = false;
-    try { copied = document.execCommand('copy'); } catch {}
-    field.remove();
-    before?.focus({preventScroll: true});
-    showToast(copied ? success : failure);
+    field.setSelectionRange(0, field.value.length);
+    copied = document.execCommand('copy');
+  } catch {}
+  field.remove();
+  before?.focus({preventScroll: true});
+  if (copied) {
+    showToast(success);
+    return;
   }
+  const target = manualTarget();
+  if (target instanceof HTMLTextAreaElement) target.value = value;
+  showToast('可长按文字手动复制');
+}
+function copyText(value, success, manualTarget) {
+  const fallback = () => fallbackCopy(value, success, manualTarget);
+  if (!navigator.clipboard?.writeText) return fallback();
+  // WebKit requires the write to start in the original tap, before awaiting anything.
+  try {
+    void navigator.clipboard.writeText(value).then(() => showToast(success), fallback);
+  } catch { fallback(); }
 }
 let toastTimer;
 function showToast(msg) {
