@@ -498,33 +498,38 @@ const DAYS_BASE = {
     num: 'D1', date: '1/21 四',
     img: null,
     badge: '抵达适应',
-    title: '抵达札幌 · 轻装入冬',
-    lead: '凌晨早起赶机辛苦，落地直奔酒店歇脚，晚上吃碗汤咖喱或拉面早睡。',
+    title: '抵达札幌 · 拖箱入住',
+    lead: '凌晨赶机辛苦，第一晚只定酒店周边吃饭，不把到店时间当准点承诺。',
     steps: [
       ['凌晨', '皇岗接永东赴港 → 08:30 HX690', '按订单确认广银大厦上车点与预计到达时间；T2 Q 区托运，07:30 是截载死线。'],
-      ['14:20', '落地新千岁 → 单买 JR 快速 Airport', '1,230 日元/人，约 37 分直达札幌站（四日券从次日再用）。'],
-      ['16:30', 'Forza 25㎡ 办理入住', '地下通道 24 号出口步行约 2 分钟，大堂有免费热咖啡/热巧。'],
-      ['18:30', '晚餐：汤咖喱或味噌拉面', '第一晚不排景点，吃饱早点休息蓄力。']
+      ['14:20', '新千岁落地 → 跟 JR 指示去国内楼 B1', '单买 JR 快速 Airport（1,230 日元/人，约 37 分），四日券从次日再用。'],
+      ['入住', '札幌站南口东侧步行约 6 分钟到 Forza', '拖大箱走地面南口东侧最顺；平时轻装可走地下通道 24 号出口（步行约 2 分）。'],
+      ['晚上', '酒店周边吃碗汤咖喱或拉面', '第一晚不排景点，吃饱早点休息蓄力。']
     ],
     map: 'https://www.google.com/maps/search/?api=1&query=Hotel+Forza+Sapporo+Station',
-    driver: ['ホテルフォルツァ札幌駅前', '北海道札幌市中央区北3条西2丁目1-1']
+    driver: ['ホテルフォルツァ札幌駅前', '北海道札幌市中央区北3条西2丁目1-1'],
+    extraLink: ['新千岁国内楼图', 'https://www.hokkaido-airports.com/ja/new-chitose/assets/pages/floormap/pdf/en_dom.pdf']
   },
   d2: {
     num: 'D2', date: '1/22 五',
     img: './assets/shirahige.jpg',
     badge: '白须瀑布 + 旭川晚饭',
     title: '美瑛白须瀑布 · 旭川酱油拉面',
-    lead: '09:00 稳妥出发，旭川留足 68 分钟换乘；只看白须瀑布不硬塞青池，回程顺吃梅光轩。',
+    lead: '全程最累的一天（主要累在坐车、等车和冷，不是走路多）。09:00 稳妥出发，青池不进主表。',
     steps: [
-      ['09:00', '札幌 → 10:25 旭川 → 11:33 富良野线', '留足 68 分钟防雪天晚点：准点就出旭川站南口看雪买咖啡，12:07 到美瑛。'],
-      ['12:15', '美瑛午饭 · 早排队搭 13:45 巴士', '公交不预约、防满载早点排，14:11 抵白金温泉，走蓝河桥看白须瀑布与蓝色美瑛川。'],
-      ['15:46', '回程巴士 → 预计 16:14 到美瑛（两条线）', '顺利接 16:28 JR（17:01 到旭川），吃完晚饭搭 19:00 → 20:25 回札幌。'],
-      ['备选', '若巴士晚点别跑 → 接 17:39 JR', '18:19 到旭川，吃梅光轩酱油拉面 + 逛站前灯饰后搭 20:00 → 21:25 回札幌。']
+      ['09:00', '札幌 → 10:25 旭川 → 11:33 富良野线', '留足 68 分钟防晚点：准点出旭川「南口」看雪买咖啡（回程晚饭走北口，别走反），12:07 到美瑛。'],
+      ['12:15', '美瑛午饭 · 去「美瑛站前〔南侧〕」排 13:45 巴士', '公交不预约防满载早点排，14:11 抵白金温泉，走蓝河桥看白须瀑布与蓝色美瑛川。'],
+      ['15:46', '回程巴士 → 预计 16:14 到美瑛（顺接版）', '赶得上才坐 16:28 JR → 17:01 到旭川，出「北口」吃梅光轩+看灯 → 搭 19:00 → 20:25 回札幌。'],
+      ['备选', '巴士慢了别跑 → 坐 17:39 JR', '18:19 到旭川，出「北口」吃梅光轩+逛灯饰后搭 20:00 → 21:25 特急回札幌。']
     ],
     map: 'https://www.google.com/maps/search/?api=1&query=Shirahige+Waterfall+Biei',
+    extraMaps: [
+      ['去程站牌：美瑛站南侧', 'https://www.google.com/maps/search/?api=1&query=Biei+Station+Bus+Stop'],
+      ['回程站牌：白金温泉', 'https://www.google.com/maps/search/?api=1&query=Shirogane+Onsen+Bus+Stop']
+    ],
     driver: ['白ひげの滝（白金温泉）', '北海道上川郡美瑛町白金'],
     extraLink: ['白须瀑布官网', 'https://www.biei-hokkaido.jp/ja/facility/shirahige-waterfalls'],
-    backup: '① 冬天青池多冻着覆雪且 16:35 巴士易满载，直接 15:46 回美瑛最稳；② 旭川梅光轩主打酱油拉面（山头火是盐味），大黑屋烤羊肉仅时间充裕时备选，不拿排队赌火车。'
+    backup: '① 旭川站「南口」看雪地、「北口」看灯和吃梅光轩，去回别走反；② 旭川梅光轩主打酱油拉面（山头火是盐味），大黑屋烤羊肉仅时间充裕时备选，不拿排队赌火车。'
   },
   d3: {
     num: 'D3', date: '1/23 六',
@@ -546,18 +551,18 @@ const DAYS_BASE = {
   d4_main: {
     num: 'D4', date: '1/24 日',
     img: './assets/sapporo_date.jpg',
-    badge: '札幌约会日',
-    title: '帕菲 · 中古相机 · 古着 · AOAO',
-    lead: '上午留给 Forza 周边慢醒，午后沿地下街与拱廊一站式逛完甜品、相机、古着与夜场水族馆。',
+    badge: '松弛约会日',
+    title: '札幌站 → 大通三越/帕菲 → 狸小路',
+    lead: '这天不搞打卡，按顺路慢慢逛，留足随时停下喝咖啡、吃甜品、逛累回酒店的空档。',
     steps: [
-      ['10:30', '自然醒 · Forza 周边与札幌站早午餐', '不赶早场，在大丸或札幌站周边慢悠悠喝咖啡吃午饭。'],
-      ['13:00', '帕菲佐藤（海盐焦糖开心果帕菲）', '本店不预约，排太久立刻换六花亭札幌本店吃 300 日元雪こん芝士夹心。'],
-      ['14:30', '三越 7F 中古相机 + 狸小路 7 丁目 BIG TIME', 'Camera Collection（10:00–19:00）→ BIG TIME 三层古着（11:30–21:30）；想看免费展把 SCARTS（19:00 闭馆）放下午顺路看。'],
-      ['19:00', 'AOAO 水族馆（可选）或自由晚餐', '看水母与雪景投影（2,200 日元，最晚 21:00 入馆）；不想买票直接去吃晚饭。']
+      ['午前', '自然醒 · Forza 与札幌站周边吃喝', '不设闹钟，在酒店周边或大丸慢慢吃早午餐。'],
+      ['顺路', 'SCARTS（想看才去，19:00 闭馆）', '若对免费索尼《OPTICAL DRIFT》展有兴趣，从札幌站往大通走时顺路看。'],
+      ['午后', '大通：三越 7F 中古相机 / 帕菲佐藤', 'Camera Collection（10:00–19:00）；帕菲佐藤不预约，排太久立刻换六花亭本店 300 日元雪こん芝士夹心。'],
+      ['傍晚', '狸小路 7 丁目 BIG TIME → AOAO（可选）', '三层古着（11:30–21:30）；AOAO 水族馆（2,200 日元，最晚 21:00 入）晚上可选，逛累了直接回酒店附近吃晚饭。']
     ],
     map: 'https://www.google.com/maps/search/?api=1&query=BIG+TIME+Sapporo+Tanukikoji',
     driver: ['BIG TIME 札幌（狸小路7丁目）', '北海道札幌市中央区南2条西7丁目'],
-    extraLink: ['AOAO 官网', 'https://aoao-sapporo.blue/actoflove26-27/'],
+    extraLink: ['SCARTS 展讯', 'https://siaf.jp/en/2027/venue/scarts/'],
     backup: '① 狸小路 3/4 丁目顺路还有 2nd STREET 品牌二手；② 若临时特别想泡雪地露天温泉，点页面上方「D4 周日方案切换」开关切到丰平峡备选。'
   },
   d4_onsen: {
@@ -580,17 +585,18 @@ const DAYS_BASE = {
   d5: {
     num: 'D5', date: '1/25 一',
     img: null,
-    badge: '轻松返程',
-    title: '退房 · 新千岁扫货返深',
-    lead: '早上不加景点，先到机场办好托运值机，再用余量去国内航站楼吃拉面买手信。',
+    badge: '两段航站楼动线',
+    title: '退房 · 新千岁国际线返深',
+    lead: 'JR 到的是国内楼 B1，别把到 JR 站当成到值机柜台，先按指示去国际线办托运。',
     steps: [
-      ['10:30', 'Forza 退房 · 11:00 前后搭 JR', '目标 12:20 前抵达新千岁机场。'],
-      ['12:30', '先办国际线托运值机 → 逛国内线', '吃拉面、冰淇淋，补齐六花亭/LeTAO 等手信。'],
+      ['10:30', 'Forza 退房 · 11:00 前后搭 JR', '目标 12:20 前抵达新千岁国内航站楼 B1，早上不加景点。'],
+      ['值机', '先按「国际线」指示走去办托运值机', '如果托运排队久，别折返国内楼 3F 拉面街，直接走国际安检；余量充裕再去逛国内线。'],
       ['15:20', 'HX691 返程 → 20:40 抵达香港 T1', '具体座位信息见手机订单。'],
-      ['22:00', '永东跨境巴士回皇岗（按落地选班）', '22:00 为候选不写死；若选更晚班次，午夜后日期注意选 1/26。']
+      ['返深', '香港落地后按永东票面找柜台换票', '按实际落地+取行李选班（22:00 候选，午夜后日期选 1/26）。']
     ],
-    map: 'https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport',
-    driver: ['新千歳空港 国際線ターミナル', '北海道千歳市美々']
+    map: 'https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport+International+Terminal',
+    driver: ['新千歳空港 国際線ターミナル', '北海道千歳市美々'],
+    extraLink: ['新千岁国际楼图', 'https://www.hokkaido-airports.com/ja/new-chitose/assets/pages/floormap/pdf/en_int_all.pdf']
   }
 };
 
@@ -695,6 +701,7 @@ function renderDays() {
         <div class="actions">
           <a class="btn primary" target="_blank" href="${cur.map}">Google 地图</a>
           <button class="btn soft" onclick="showDriver('${cur.driver[0]}','${cur.driver[1]}')">给司机看</button>
+          ${cur.extraMaps ? cur.extraMaps.map(m => `<a class="btn" target="_blank" href="${m[1]}">📍 ${m[0]}</a>`).join('') : ''}
           ${cur.extraLink ? `<a class="btn" target="_blank" href="${cur.extraLink[1]}">${cur.extraLink[0]} ↗</a>` : ''}
         </div>
         ${cur.backup ? `
