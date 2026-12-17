@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hokkaido-2027-v5';
+const CACHE_NAME = 'hokkaido-2027-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -6,9 +6,9 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './assets/hero.jpg',
-  './assets/moerenuma.jpg',
+  './assets/moerenuma.jpg?v=2',
   './assets/otaru.jpg',
-  './assets/onsen.jpg'
+  './assets/onsen.jpg?v=2'
 ];
 
 self.addEventListener('install', (event) => {
