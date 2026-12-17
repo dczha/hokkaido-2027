@@ -77,7 +77,6 @@
     }
     .hero img { width: 100%; height: 160px; object-fit: cover; display: block; }
     .hero-body { padding: 14px 16px; background: #fff; }
-    .hero-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .tag {
       font-size: 11px; font-weight: 600;
       padding: 3px 9px; border-radius: 999px;
@@ -310,17 +309,6 @@
     .modal::backdrop { background: rgba(15, 23, 42, 0.55); }
     .modal-addr { user-select: text; }
     .toast { bottom: calc(80px + var(--safe-bottom)); max-width: calc(100% - 28px); white-space: normal; text-align: center; }
-    @media (min-width: 820px) {
-      .app { max-width: 1080px; }
-      .topbar { padding-inline: 22px; }
-      .panel { padding: 18px 22px 24px; }
-      #panel-plan.active .plan-layout { grid-template-columns: minmax(230px, 0.68fr) minmax(0, 1.55fr); align-items: start; gap: 22px; }
-      .overview { order: -1; }
-      .hero img { height: 185px; }
-      #panel-weather.active, #panel-logistics.active, #panel-budget.active { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
-      #panel-logistics > :first-child { grid-row: span 2; }
-      .nav-inner { max-width: 720px; }
-    }
     @media (max-width: 360px) {
       .panel { padding-inline: 10px; }
       .card-pad { padding-inline: 12px; }
@@ -328,6 +316,49 @@
     }
     @media (max-height: 480px) { .day-dock { position: static; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    /* The same single-column reading order on the phone and in desktop previews. */
+    :root { --bg: #F3F6F9; --ink: #152536; --sub: #3F5265; --line: #DEE7EF; --accent-soft: #EDF5FA; }
+    .app { max-width: 480px; }
+    .nav-inner { max-width: 480px; }
+    .topbar { background: rgba(250,252,254,.94); }
+    .brand h1 { font-size: 17px; letter-spacing: .015em; }
+    .brand span { font-size: 11.5px; }
+    .day-dock { padding-bottom: 12px; }
+    .day-pill { border-radius: 11px; }
+    .day-pill.active { background: #223D56; border-color: #223D56; }
+    .card { box-shadow: 0 2px 8px rgba(25, 50, 72, .035); }
+    .card-pad { padding: 15px; }
+    .day-card h2 { font-size: 23px; letter-spacing: -.025em; }
+    .day-card .card-lead { font-size: 14px; line-height: 1.55; }
+    .day-card .card-media { height: 148px; }
+    .eyebrow { font-size: 11.5px; letter-spacing: .02em; }
+    .timeline { gap: 10px; }
+    .step-body p { line-height: 1.6; }
+    .quick-card { border-color: #C9DFEE; margin-bottom: 15px; }
+    .quick-head h3 { font-size: 14px; }
+    .quick-list > div { grid-template-columns: 64px minmax(0,1fr); padding-block: 7px; }
+    .quick-list dt { color: #225273; }
+    .quick-list dd { font-variant-numeric: tabular-nums; }
+    .quick-card .actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 8px; gap: 6px; }
+    .quick-card .actions .btn { padding: 6px; text-align: center; color: #1B4967; background: #fff; }
+    .quick-card details { margin: 8px 0 0; padding: 0; border: 0; background: transparent; }
+    .quick-card summary { justify-content: flex-start; gap: 8px; color: #225273; min-height: 44px; }
+    .quick-card summary::after { content: "▾"; }
+    .quick-card details[open] summary::after { content: "▴"; }
+    .transit-note { font-size: 12px; color: var(--sub); }
+    .footer-note { color: var(--muted); font-size: 12px; margin: 2px 0 0; }
+    .nav-btn.active { background: #E9F1F7; color: #1F405B; }
+    .overview .hero { border: 0; margin-bottom: 0; }
+    .overview .hero img { height: 128px; }
+    .overview .hero-title { font-size: 14px; }
+    @media (max-width: 360px) {
+      .card-pad { padding-inline: 12px; }
+      .day-card h2 { font-size: 21px; }
+      .quick-list > div { grid-template-columns: 54px minmax(0,1fr); gap: 6px; }
+      .quick-head { gap: 2px 5px; }
+      .quick-head h3 { font-size: 13px; }
+      .quick-head .btn { padding-inline: 7px; }
+    }
   </style>
 </head>
 <body>
@@ -359,14 +390,8 @@
         <div class="hero">
       <img src="./assets/hero.jpg" alt="札幌冬景" />
       <div class="hero-body">
-        <div class="hero-tags">
-          <span class="tag green">Forza 25㎡ 连住</span>
-          <span class="tag blue">白须瀑布</span>
-          <span class="tag">小樽</span>
-          <span class="tag">札幌约会</span>
-        </div>
-        <h2 class="hero-title">白须瀑布 · 小樽 · 札幌约会日</h2>
-        <p class="hero-sub">札幌连住四晚 · 周日可改泡温泉</p>
+        <h2 class="hero-title">札幌 4 晚 · Forza 双床</h2>
+        <p class="footer-note">美瑛看瀑布，小樽逛运河，周日在札幌留白。</p>
       </div>
         </div>
       </aside>
@@ -566,27 +591,27 @@ const DAYS_BASE = {
   d2: {
     num: 'D2', date: '1/22 五',
     img: './assets/shirahige.jpg',
-    badge: '唯一必去：白须瀑布',
+    badge: '雪景主线',
     title: '美瑛 · 白须瀑布',
-    lead: '主线只看白须瀑布。青池和旭川晚饭随体力取舍。',
+    lead: '青池、旭川晚饭可跳过。',
     quickCard: [
-      ['去程站牌', '美瑛站前〔南侧〕13:45 → 14:11 白金温泉（早排队防满载）'],
-      ['回程①（顺）', '15:46 巴士 → 16:14 美瑛 → 接 16:28 JR → 17:01 旭川（有余力北口吃梅光轩，19:00 回札幌）'],
-      ['回程②（慢）', '错过 16:28 别跑 → 坐 17:39 JR → 18:19 旭川 → 20:00 回札幌（累了直接站内买便当上车）'],
-      ['满载／停运', '道北巴士 39／42 不可预约。去程满载且后续往返接不上，就留美瑛或旭川；回程满载，先查下一班与 JR 能否接上，接不上请附近旅馆前台帮忙叫车回美瑛站，不沿雪路走。']
+      ['去程站牌', '13:45 美瑛站前南侧 → 14:11 白金温泉。提前排队。'],
+      ['回程①（顺）', '15:46 白金温泉 → 16:14 美瑛 → 16:28 JR → 17:01 旭川。19:00 返札幌。'],
+      ['回程②（慢）', '赶不上就坐 17:39 JR → 18:19 旭川。20:00 返札幌。'],
+      ['满载／停运', '39／42 不可预约。去程满载且接不上往返，改在美瑛或旭川玩。回程满载先查下一班；接不上 JR，请附近旅馆前台帮叫车回美瑛站，不沿雪路走。']
     ],
     steps: [
       ['09:00', '札幌 → 10:25 旭川 → 11:33 富良野线', '留足 68 分钟防晚点：准点才出旭川「南口」买咖啡，12:07 到美瑛；若错过 11:33，先查下一班 JR 和巴士能否衔接，再决定还去不去瀑布。'],
       ['12:15', '美瑛午饭 → 13:45 巴士去白金温泉', '在「美瑛站前〔南侧〕」早点排队，14:11 下车走蓝河桥看白须瀑布与蓝色美瑛川。'],
-      ['15:46', '乘回程巴士返美瑛（按上方同屏卡接 JR）', '青池不进主表，不冒末班车满载风险，直接回美瑛站。'],
+      ['15:46', '白金温泉 → 美瑛站', '返程按换乘卡接 JR，不等末班车。'],
       ['傍晚', '旭川晚饭（顺路有余力才去）', '有兴致出旭川「北口」吃梅光轩酱油拉面看灯；累了就直接在站内吃简餐搭特急回札幌。']
     ],
     map: 'https://www.google.com/maps/search/?api=1&query=Shirahige+Waterfall+Biei',
     extraMaps: [
-      ['去程站牌：美瑛站南侧', 'https://www.google.com/maps/search/?api=1&query=Biei+Station+Bus+Stop'],
-      ['回程站牌：白金温泉', 'https://www.google.com/maps/search/?api=1&query=Shirogane+Onsen+Bus+Stop'],
-      ['道北巴士时刻与公告', 'https://www.biei-hokkaido.jp/en/26910']
+      ['美瑛上车点', 'https://www.google.com/maps/search/?api=1&query=Biei+Station+Bus+Stop'],
+      ['白金温泉回程站', 'https://www.google.com/maps/search/?api=1&query=Shirogane+Onsen+Bus+Stop']
     ],
+    transitLink: ['道北巴士公告', 'https://www.biei-hokkaido.jp/en/26910'],
     driver: ['白ひげの滝（白金温泉）', '北海道上川郡美瑛町白金'],
     extraLink: ['白须瀑布官网', 'https://www.biei-hokkaido.jp/ja/facility/shirahige-waterfalls'],
     backup: '旭川站「南口」看雪地、「北口」看灯和吃梅光轩，去回别走反；大黑屋烤羊肉仅时间充裕且特别想吃时备选，不拿排队赌火车。'
@@ -594,7 +619,7 @@ const DAYS_BASE = {
   d3: {
     num: 'D3', date: '1/23 六',
     img: './assets/otaru.jpg',
-    badge: '一条完整慢线',
+    badge: '北运河散步',
     title: '小樽站 → 北运河 → 旧邮船 → 蓝运河',
     lead: '从北运河进，沿蓝运河收尾。天狗山只替换后半段。',
     steps: [
@@ -612,7 +637,7 @@ const DAYS_BASE = {
   d4_main: {
     num: 'D4', date: '1/24 日',
     img: './assets/sapporo_date.jpg',
-    badge: '真正留白日',
+    badge: '札幌慢逛',
     title: '上午留白 · 下午随心挑 1–2 个逛',
     lead: '上午在 Forza 附近吃早午饭；下午选 1–2 项。',
     steps: [
@@ -760,9 +785,10 @@ function renderDays() {
           <section class="quick-card" aria-labelledby="quick-title">
             <div class="quick-head"><h3 id="quick-title">美瑛换乘卡 · 日本时间</h3>
               <button type="button" class="btn" id="copy-connection">复制车次</button></div>
-            <dl class="quick-list">${cur.quickCard.map(([label, detail]) =>
+            <dl class="quick-list">${cur.quickCard.slice(0, 3).map(([label, detail]) =>
               `<div><dt>${label}</dt><dd>${detail}</dd></div>`).join('')}</dl>
             <div class="actions">${links}</div>
+            <details><summary>满载或停运怎么办</summary><div class="transit-note">${cur.quickCard[3][1]} <a href="${cur.transitLink[1]}" target="_blank" rel="noopener">${cur.transitLink[0]} ↗</a></div></details>
           </section>` : ''}
         <div class="timeline">
           ${cur.steps.map(([time, title, detail]) => `
