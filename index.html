@@ -385,6 +385,38 @@
     .home-screen-app .bottom-nav { background: #FAFCFE; }
     .home-screen-app .bottom-nav .nav-btn { min-height: 48px; }
     .home-screen-app .status-pill { background: var(--accent-soft); color: #225273; }
+    /* Compact iPhone rhythm: let the title scroll; only the day picker stays. */
+    :root { --nav-space: 64px; }
+    .topbar { position: relative; }
+    .topbar, .home-screen-app .topbar { padding-top: calc(7px + var(--safe-top)); padding-bottom: 7px; }
+    .day-dock { top: var(--safe-top); padding: 4px 0 8px; box-shadow: 0 calc(0px - var(--safe-top)) 0 var(--bg); }
+    .day-pill { min-height: 46px; }
+    .bottom-nav { padding-top: 4px; padding-bottom: calc(4px + var(--safe-bottom)); }
+    .nav-btn, .home-screen-app .bottom-nav .nav-btn { min-height: 44px; padding: 4px 2px; justify-content: center; gap: 2px; }
+    .nav-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+    .day-card .step-body h4 { text-wrap: pretty; }
+    .flight-times { display: grid; grid-template-columns: minmax(0,1fr) 22px minmax(0,1fr); align-items: center; gap: 8px; padding: 9px 12px; margin: 8px 0 12px; border-radius: 12px; background: var(--accent-soft); }
+    .flight-times strong, .flight-times div span { display: block; }
+    .flight-times strong { font-size: 22px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .flight-times div span { font-size: 12px; white-space: nowrap; }
+    .flight-arrow { text-align: center; color: var(--muted); }
+    .flight-notes { margin: 0; font-size: 13px; }
+    .flight-notes > div { display: grid; grid-template-columns: 53px minmax(0,1fr); gap: 8px; padding: 5px 0; }
+    .flight-notes dt { font-weight: 700; color: #225273; font-variant-numeric: tabular-nums; }
+    .flight-notes dd { margin: 0; color: var(--sub); }
+    .b-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; font-variant-numeric: tabular-nums; }
+    .b-row small { display:block; margin-top: 2px; color: var(--muted); font-size: 11.5px; }
+    .b-row > :last-child { text-align: right; }
+    .b-box { min-width: 0; padding: 10px; }
+    .b-box strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .evening-card { margin: 15px 0 0; }
+    .evening-card h3 { margin: 0 0 8px; font-size: 15px; }
+    .evening-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; margin-bottom: 8px; }
+    .evening-options .btn { background: #fff; }
+    .evening-options .btn[aria-pressed=true] { background: #223D56; border-color: #223D56; color: white; }
+    #evening-detail > strong { display: block; font-size: 14px; }
+    #evening-detail > p { margin: 3px 0 0; font-size: 13px; color: var(--sub); }
+    .option-list summary { min-height: 36px; }
   </style>
 </head>
 <body>
@@ -415,100 +447,65 @@
     </div>
   </section>
 
-  <!-- PANEL 2: 夜景&天气 -->
+  <!-- PANEL 2: 札幌备选 -->
   <section id="panel-weather" class="panel">
     <div class="card card-pad">
-      <div class="card-head">
-        <h2 class="card-title">夜景不硬塞 · 看天选一次</h2>
-        <span class="tag blue">按实况手动选</span>
-      </div>
-      <p class="card-lead">按能见度和缆车运营情况选一处。</p>
-      <div class="weather-grid">
-        <button class="w-btn active" data-w="canal">
-          <span class="w-ico">🏮</span>
-          <strong>周六默认 · 运河</strong>
-          <span>逛完回札幌吃晚饭</span>
-        </button>
-        <button class="w-btn" data-w="sat">
-          <span class="w-ico">✨</span>
-          <strong>周六天清 · 天狗山</strong>
-          <span>缆车在开才换</span>
-        </button>
-        <button class="w-btn" data-w="wind">
-          <span class="w-ico">🏙️</span>
-          <strong>札幌视野不错</strong>
-          <span>T38 室内看全城</span>
-        </button>
-        <button class="w-btn" data-w="snow">
-          <span class="w-ico">🌨️</span>
-          <strong>暴雪能见度差</strong>
-          <span>省门票去吃喝</span>
-        </button>
-      </div>
-      <div id="weather-result" aria-live="polite" style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;"></div>
-    </div>
-
-    <div class="card card-pad">
-      <h3 class="card-title" style="font-size:15.5px;margin-bottom:8px;">暴雪天室内避险动线</h3>
-      <p class="card-lead" style="margin-bottom:10px;">大雪时优先走札幌站至大通的地下通道，狸小路是有顶拱廊，不是全程地下；暴雪警报或交通受阻时就留在酒店周边。</p>
-      <div class="timeline">
-        <div class="step">
-          <div class="step-time">路线</div>
-          <div class="step-body">
-            <h4>札幌站 → 大丸 → 地下步行空间 → 三越 → 狸小路</h4>
-            <p>Forza 在地下通道 24 号出口步行约 2 分钟处，逛帕菲、相机、古着、AOAO 全在室内/拱廊。</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-time">下午</div>
-          <div class="step-body">
-            <h4>免费 SCARTS 索尼《OPTICAL DRIFT》展</h4>
-            <p>19:00 闭馆，适合安排在下午顺路看，就在大通附近。</p>
-          </div>
-        </div>
+      <h2 class="card-title">札幌备选</h2>
+      <p class="card-lead">不是周六的必走行程。按体力和天气选，不用补打卡。</p>
+      <div class="option-list">
+        <details>
+          <summary>视野好 · JR Tower T38</summary>
+          <div class="details-body"><p>在札幌站旁，想看城市夜景再上去。</p><a href="https://www.jr-tower.com/t38_info" target="_blank" rel="noopener">T38 官网 ↗</a></div>
+        </details>
+        <details>
+          <summary>大雪天 · 市区室内逛吃</summary>
+          <div class="details-body"><p>从札幌站经地下步行空间到大通、三越。狸小路是有顶拱廊，不是全程地下。</p><p>下午可去免费 SCARTS 展（19:00 闭馆）或 AOAO。若有暴雪警报或交通受阻，留在酒店附近。</p><a href="https://siaf.jp/en/2027/venue/scarts/" target="_blank" rel="noopener">SCARTS 展讯 ↗</a> · <a href="https://aoao-sapporo.blue/" target="_blank" rel="noopener">AOAO 官网 ↗</a></div>
+        </details>
       </div>
     </div>
   </section>
 
   <!-- PANEL 3: 交通&住 -->
   <section id="panel-logistics" class="panel">
-    <div class="card card-pad">
-      <div class="card-head">
-        <h2 class="card-title">1/21 去程 & 1/25 返程</h2>
-        <span class="tag amber">07:30 截载线</span>
+    <div class="card card-pad flight-card">
+      <div class="card-head"><h2 class="card-title">1/21 去程</h2><span class="tag blue">HX690</span></div>
+      <div class="flight-times">
+        <div><strong>08:30</strong><span>香港机场 T2</span></div>
+        <span class="flight-arrow" aria-hidden="true">→</span>
+        <div><strong>14:20</strong><span>新千岁</span></div>
       </div>
-      <p class="card-lead">香港航空 HX690（08:30 起飞 · T2 Q 区托运），07:30 是截载死线而非到达目标。</p>
-      <div class="timeline">
-        <div class="step">
-          <div class="step-time">凌晨</div>
-          <div class="step-body">
-            <h4>深圳打车到永东票面站点 → 香港机场</h4>
-            <p>若车票写广银大厦，就去福田南路 38 号，不要导航到旅检大楼；目标 05:30 到香港机场，巴士到达时间只是估计。网上值机最晚 07:00 前完成，仍须办托运。</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-time">08:30</div>
-          <div class="step-body">
-            <h4>HX690 香港 T2 → 14:20 新千岁</h4>
-            <p>落地单买 JR 快速 Airport 到札幌（1,230 日元/人，约 37 分）。</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-time">1/25</div>
-          <div class="step-body">
-            <h4>10:30 退房 → 15:20 HX691 → 20:40 HKG T1</h4>
-            <p>12:20 前到新千岁，先办国际线托运，时间宽裕才折返吃拉面；香港返深晚班及新皇岗兜底见 D5。</p>
-          </div>
-        </div>
+      <dl class="flight-notes">
+        <div><dt>05:30</dt><dd>目标到香港机场。永东以票面为准；若写广银大厦，去福田南路 38 号，不去皇岗旅检大楼。</dd></div>
+        <div><dt>07:00</dt><dd>网上值机截止，仍须托运。</dd></div>
+        <div><dt>07:30</dt><dd>香港机场 T2 Q 区托运截载。</dd></div>
+        <div><dt>落地后</dt><dd>国内航站楼 B1 搭 JR 快速 Airport，约 37 分，1,230 日元／人。</dd></div>
+      </dl>
+    </div>
+
+    <div class="card card-pad flight-card">
+      <div class="card-head"><h2 class="card-title">1/25 返程</h2><span class="tag blue">HX691</span></div>
+      <div class="flight-times">
+        <div><strong>15:20</strong><span>新千岁国际线</span></div>
+        <span class="flight-arrow" aria-hidden="true">→</span>
+        <div><strong>20:40</strong><span>香港机场 T1</span></div>
       </div>
+      <dl class="flight-notes">
+        <div><dt>10:30</dt><dd>Forza 退房，约 11:00 搭 JR。</dd></div>
+        <div><dt>12:20</dt><dd>目标此前到新千岁，先去国际线托运。时间宽裕才折返国内线吃拉面。</dd></div>
+      </dl>
+      <div class="actions"><button class="btn soft" type="button" id="open-d5">看 D5 深夜返深方案</button></div>
     </div>
 
     <div class="card card-pad">
       <div class="card-head">
-        <h2 class="card-title">Hotel Forza Sapporo Station</h2>
-        <span class="tag green">已锁 ¥4,228</span>
+        <h2 class="card-title">札幌站前 Forza</h2>
       </div>
-      <p class="card-lead">FORZA Twin 25㎡（2×120cm 双床 · 三分离卫浴 · 不含早），位于札幌站地下通道 24 号出口步行约 2 分钟处。入住 14:00 / 退房 11:00，到店另付宿泊税 2,400 日元。</p>
+      <p class="card-lead">双床 25㎡（两张 120 cm 床） · 三分离卫浴 · 不含早</p>
+      <dl class="flight-notes">
+        <div><dt>位置</dt><dd>地下通道 24 号出口步行约 2 分钟。</dd></div>
+        <div><dt>房务</dt><dd>14:00 入住 · 11:00 退房</dd></div>
+        <div><dt>宿泊税</dt><dd>到店付 2,400 日元。</dd></div>
+      </dl>
       <div class="actions">
         <a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Hotel+Forza+Sapporo+Station">Google 地图</a>
         <button class="btn soft" onclick="showDriver('ホテルフォルツァ札幌駅前','北海道札幌市中央区北3条西2丁目1-1')">出示给司机</button>
@@ -526,26 +523,26 @@
     <div class="card card-pad">
       <div class="card-head">
         <h2 class="card-title">双人总预算</h2>
-        <span class="tag">双人合计 · 不含购物</span>
+        <span class="tag">不含购物</span>
       </div>
       <div class="budget-hero">
         <div class="b-box">
-          <span>已支付（机票+酒店）</span>
+          <span>机票＋酒店已付</span>
           <strong>¥10,644</strong>
         </div>
         <div class="b-box">
-          <span>预计总计（含10%机动）</span>
+          <span>预计总计 · 含机动</span>
           <strong>¥17,820</strong>
         </div>
       </div>
       <div>
-        <div class="b-row"><span>往返机票（港航含23kg托运）</span><strong>¥6,416</strong></div>
-        <div class="b-row"><span>Forza 25㎡ 双床 4晚</span><strong>¥4,228</strong></div>
-        <div class="b-row"><span>酒店宿泊税（到店付 2,400 JPY）</span><span>¥99</span></div>
-        <div class="b-row"><span>日本交通（1/21机场单买+1/22–25 JR四日券+巴士）</span><span>¥1,350</span></div>
-        <div class="b-row"><span>深港跨境交通（往返永东巴士+打车）</span><span>¥400</span></div>
-        <div class="b-row"><span>5天双人餐饮 & 帕菲甜品</span><span>¥3,200</span></div>
-        <div class="b-row"><span>旧邮船 / 天狗山或AOAO门票</span><span>¥507</span></div>
+        <div class="b-row"><span>往返机票<small>港航 · 含 23 kg 托运</small></span><strong>¥6,416</strong></div>
+        <div class="b-row"><span>Forza 住宿<small>25㎡ 双床 · 4 晚</small></span><strong>¥4,228</strong></div>
+        <div class="b-row"><span>酒店宿泊税<small>到店付 2,400 日元</small></span><span>¥99</span></div>
+        <div class="b-row"><span>日本交通<small>1/21 机场车票 · JR 四日券 · 巴士</small></span><span>¥1,350</span></div>
+        <div class="b-row"><span>深港跨境交通<small>永东往返 · 打车</small></span><span>¥400</span></div>
+        <div class="b-row"><span>餐饮及甜品<small>双人 5 天</small></span><span>¥3,200</span></div>
+        <div class="b-row"><span>门票<small>旧邮船 · 天狗山或 AOAO</small></span><span>¥507</span></div>
         <div class="b-row"><span>基础小计</span><strong>¥16,200</strong></div>
       </div>
       <p style="margin:10px 0 0;font-size:12px;color:var(--muted);">* 不含古着/相机/伴手礼购物，未扣除香港离境税潜在退税（HKD 400 ≈ ¥341）。</p>
@@ -566,10 +563,10 @@
 
 <nav class="bottom-nav" aria-label="攻略栏目">
   <div class="nav-inner">
-    <button class="nav-btn active" data-tab="plan"><span class="ico">🗓️</span>行程</button>
-    <button class="nav-btn" data-tab="weather"><span class="ico">🌃</span>夜景天气</button>
-    <button class="nav-btn" data-tab="logistics"><span class="ico">✈️</span>交通&住</button>
-    <button class="nav-btn" data-tab="budget"><span class="ico">✓</span>预算清单</button>
+    <button type="button" class="nav-btn active" data-tab="plan"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4m-7 8h2m3 0h2"/></svg><span>行程</span></button>
+    <button type="button" class="nav-btn" data-tab="weather"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19h16M6 19v-8l6-6 6 6v8M10 19v-5h4v5"/></svg><span>札幌备选</span></button>
+    <button type="button" class="nav-btn" data-tab="logistics"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M2 13l9 2 7-4c2-1 3-2 2-3s-2-1-4 0l-3 1-5-4-2 1 3 5-4 1-2-2-1 1z"/></svg><span>交通住宿</span></button>
+    <button type="button" class="nav-btn" data-tab="budget"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="m8 10 1 1 2-2m1 2h4m-8 5 1 1 2-2m1 2h4"/></svg><span>预算清单</span></button>
   </div>
 </nav>
 
@@ -639,19 +636,18 @@ const DAYS_BASE = {
     img: './assets/otaru.jpg',
     photoAlt: '冬天的小樽运河',
     badge: '北运河散步',
-    title: '小樽站 → 北运河 → 旧邮船 → 蓝运河',
-    lead: '从北运河进，沿蓝运河收尾。天狗山只替换后半段。',
+    title: '小樽 · 北运河散步',
+    lead: '上午从小樽站进，下午看旧邮船。傍晚二选一。',
     steps: [
-      ['10:00', '札幌搭 JR 到「小樽站」（非南小樽）', '逛都通商店街，11:15 去车站旁「籔半」吃热鲱鱼荞麦面（周六不预约，队太长立刻换附近店）。'],
-      ['12:40', '中央通 → 中央桥向北 → 北运河 → 运河公园', '沿安静的北运河拍旧仓库与港口，不走堺町商业街。'],
-      ['13:40', '旧日本邮船小樽支店（金箔体验加分项）', '先看木柱与二楼墙纸；14:00–15:30 金唐革纸压箔免预约，成人入馆费 300 日元。'],
-      ['15:30', '找家店暖一暖 → 蓝运河 → 18:00–18:30 返札幌', '冷了在 LeTAO 运河 Plaza 喝热饮，走中央桥→浅草桥看蓝灯，回 Forza 附近吃晚饭。']
+      ['10:00', '搭 JR 到小樽站', '不是南小樽站。逛都通商店街，11:15 去车站旁「籔半」吃热鲱鱼荞麦面（周六不预约，队太长立刻换附近店）。'],
+      ['12:40', '沿北运河散步', '从中央通走到中央桥，向北沿运河到运河公园。'],
+      ['13:40', '旧日本邮船小樽支店', '先看木柱与二楼墙纸；14:00–15:30 金唐革纸压箔免预约，成人入馆费 300 日元。'],
     ],
     map: 'https://www.google.com/maps/search/?api=1&query=Former+NYK+Otaru+Branch',
     driver: ['旧日本郵船株式会社小樽支店', '北海道小樽市色内3丁目7-8'],
     extraLink: ['北运河官方地图', 'https://www.city.otaru.lg.jp/docs/2020100900923/file_contents/R8kitaunga.pdf'],
     extraMaps: [['1/23 金箔活动官方公告', 'https://otaru.gr.jp/event/nipponyuusenn20270123-kinnkarakarakami']],
-    backup: '天狗山仅作后半段替换（晴透且缆车在开才去，不叠加）：走到「色内1丁目」坐 9 路或小樽站前 ④ 号站台；缆车往返 2,000 日元/人，冬季末班下山 20:00，下山前先看回小樽站公交末班。'
+    evening: true
   },
   d4_main: {
     num: 'D4', date: '1/24 日',
@@ -698,7 +694,7 @@ const DAYS_BASE = {
     steps: [
       ['10:30', 'Forza 退房 · 11:00 前后搭 JR', '目标 12:20 前抵达新千岁国内航站楼 B1，早上不加景点。'],
       ['值机', '先按「国际线」指示走去办托运值机', '如果托运排队久，别折返国内楼 3F 拉面街，直接走国际安检；余量充裕再去逛国内线。'],
-      ['15:20', 'HX691 返程 → 20:40 抵达香港 T1', '具体座位信息见手机订单。'],
+      ['15:20', 'HX691 返港', '20:40 抵达香港机场 T1。座位见手机订单。'],
       ['返深', '香港落地按永东票面找柜台（附赶不上兜底）', '22:00 仅是候选，取完行李再看能否赶上；错过先问永东当晚后续班次，00:00 后查 1/26。无班可搭，就从机场打红色或绿色的士到「新皇岗口岸香港口岸区」，下车步行过关，深圳侧再打车。不要去福田口岸或旧落马洲管制站。']
     ],
     map: 'https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport+International+Terminal',
@@ -709,30 +705,18 @@ const DAYS_BASE = {
   }
 };
 
-const WEATHER_DATA = {
+const OTARU_EVENING = {
   canal: {
-    title: '周六默认：小樽蓝色运河 → 回札幌吃晚饭',
-    desc: '15:30 做完箔押走回中央桥，冷了去 LeTAO 运河 Plaza 喝热饮，走中央桥→浅草桥看蓝灯（亮至 22:30），18:00–18:30 搭 JR 回 Forza 附近吃晚饭。',
+    title: '蓝运河 · 默认',
+    desc: '15:30 后可去 LeTAO 运河 Plaza 喝热饮，再从中央桥走到浅草桥看蓝灯（亮至 22:30）。18:00–18:30 搭 JR 回札幌，晚饭在 Forza 附近吃。',
     map: 'https://www.google.com/maps/search/?api=1&query=Otaru+Canal',
-    link: ['蓝色运河信息', 'https://otaru.gr.jp/citizen/winter-bluecanal-2026']
+    link: ['蓝运河公告', 'https://otaru.gr.jp/citizen/winter-bluecanal-2026']
   },
   sat: {
-    title: '周六晴透替换：小樽天狗山夜景',
-    desc: '仅在山顶清透、缆车在开时替换运河线：到「色内1丁目」乘 9 路或小樽站前 ④ 号站台；缆车往返 2,000 日元/人，冬季末班下山 20:00（先看末班公交）。',
+    title: '天狗山 · 晴天替换',
+    desc: '山顶清透且缆车在开，才换掉蓝运河。从色内 1 丁目或小樽站前 ④ 坐 9 路。缆车往返 2,000 日元／人，20:00 是末班下山时间；先查回小樽站的末班巴士。',
     map: 'https://www.google.com/maps/search/?api=1&query=Otaru+Tenguyama+Ropeway',
     link: ['天狗山运营与票价', 'https://tenguyama.ckk.chuo-bus.co.jp/hours-and-fees/']
-  },
-  wind: {
-    title: '札幌室内备选：JR Tower T38 展望室',
-    desc: '不想吹冷风又想看城市夜景，直接走去 Forza 附近的 JR Tower 38 楼，室内暖气俯瞰雪夜全城。',
-    map: 'https://www.google.com/maps/search/?api=1&query=JR+Tower+Observatory+T38',
-    link: ['T38 官网', 'https://www.jr-tower.com/t38_info']
-  },
-  snow: {
-    title: '大雪视线差：省门票去吃喝 / 逛 AOAO',
-    desc: '能见度差上山只能看白墙，果断省门票，去狸小路吃顿好的或钻进室内逛 AOAO 水族馆。',
-    map: 'https://www.google.com/maps/search/?api=1&query=AOAO+SAPPORO',
-    link: null
   }
 };
 
@@ -777,7 +761,6 @@ const dayPills = get('day-pills');
 const dayPane = get('day-pane');
 const swapButton = get('swap-toggle');
 const driverDialog = get('driver-modal');
-const topbar = document.querySelector('.topbar');
 
 function getDays() {
   return [DAYS_BASE.d1, DAYS_BASE.d2, DAYS_BASE.d3, useOnsen ? DAYS_BASE.d4_onsen : DAYS_BASE.d4_main, DAYS_BASE.d5];
@@ -823,6 +806,7 @@ function renderDays() {
             <div class="step"><div class="step-time">${time}</div>
               <div class="step-body"><h4>${title}</h4><p>${detail}</p></div></div>`).join('')}
         </div>
+        ${cur.evening ? renderOtaruEvening() : ''}
         <div class="actions">
           <a class="btn primary" target="_blank" rel="noopener" href="${cur.map}">目的地地图</a>
           <button type="button" class="btn soft" id="day-driver">给司机看</button>
@@ -833,6 +817,7 @@ function renderDays() {
       </div>
     </article>`;
   get('day-driver').addEventListener('click', () => showDriver(...cur.driver));
+  if (cur.evening) bindOtaruEvening();
   get('copy-connection')?.addEventListener('click', () => copyText(
     ['1/22 美瑛换乘 · 日本时间', ...cur.quickCard.map(q => q.join('：'))].join('\n'),
     '已复制美瑛换乘卡', () => {
@@ -859,28 +844,32 @@ swapButton.addEventListener('click', () => {
   showToast(useOnsen ? '周日：丰平峡温泉' : '周日：札幌市区');
 });
 
-function renderWeather(key) {
-  const w = WEATHER_DATA[key];
-  document.getElementById('weather-result').innerHTML = `
-    <strong style="font-size:15px;display:block;margin-bottom:4px;">${w.title}</strong>
-    <p style="margin:0 0 12px;font-size:13.5px;color:var(--sub);">${w.desc}</p>
-    <div class="actions" style="margin-top:0;">
-      <a class="btn primary" target="_blank" href="${w.map}">Google 地图</a>
-      ${w.link ? `<a class="btn" target="_blank" href="${w.link[1]}">${w.link[0]} ↗</a>` : ''}
+let eveningChoice = 'canal';
+function renderOtaruEvening() {
+  return `<section class="quick-card evening-card" aria-labelledby="evening-title">
+    <h3 id="evening-title">周六 15:30 后 · 夜景二选一</h3>
+    <div class="evening-options" role="group" aria-label="小樽夜景">
+      <button type="button" class="btn" data-evening="canal" aria-controls="evening-detail">蓝运河</button>
+      <button type="button" class="btn" data-evening="sat" aria-controls="evening-detail">天狗山</button>
     </div>
-  `;
+    <div id="evening-detail" aria-live="polite"></div>
+  </section>`;
 }
-document.querySelectorAll('.w-btn').forEach(btn => {
-  btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
-  btn.setAttribute('aria-controls', 'weather-result');
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.w-btn').forEach(b => {
-      b.classList.toggle('active', b === btn);
-      b.setAttribute('aria-pressed', String(b === btn));
-    });
-    renderWeather(btn.dataset.w);
-  });
-});
+function bindOtaruEvening() {
+  const btns = [...get('day-content').querySelectorAll('[data-evening]')];
+  const paint = () => {
+    const w = OTARU_EVENING[eveningChoice];
+    btns.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.evening === eveningChoice)));
+    get('evening-detail').innerHTML = `<strong>${w.title}</strong><p>${w.desc}</p>
+      <div class="actions">
+        <a class="btn" target="_blank" rel="noopener" href="${w.map}">夜景地图</a>
+        <a class="btn" target="_blank" rel="noopener" href="${w.link[1]}">${w.link[0]} ↗</a>
+      </div>`;
+  };
+  btns.forEach(btn => btn.addEventListener('click', () => { eveningChoice = btn.dataset.evening; paint(); }));
+  paint();
+}
+get('open-d5').addEventListener('click', () => selectDay(4, true));
 
 document.getElementById('taxi-list').innerHTML = TAXI_CARDS.map(t => `
   <div class="taxi-item">
@@ -967,9 +956,6 @@ tabButtons.forEach(b => b.addEventListener('click', () => {
 }));
 window.addEventListener('hashchange', readRoute);
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-const sizeTopbar = () => document.documentElement.style.setProperty('--topbar-height', topbar.offsetHeight + 'px');
-sizeTopbar();
-if ('ResizeObserver' in window) new ResizeObserver(sizeTopbar).observe(topbar);
 
 function showDriver(jp, addr) {
   get('m-jp').textContent = jp;
@@ -1022,7 +1008,6 @@ function showToast(msg) {
 }
 
 readRoute();
-renderWeather('canal');
 renderChecklist();
 
 if ('serviceWorker' in navigator) {
