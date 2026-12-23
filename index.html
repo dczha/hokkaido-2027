@@ -436,7 +436,7 @@
         <div class="day-dock"><div class="day-pills" id="day-pills" role="group" aria-label="每天行程"></div></div>
         <div class="swap-bar" id="swap-bar" hidden>
           <div class="swap-text">
-            <strong>周日方案</strong>
+            <strong>周五方案</strong>
             <span id="swap-desc"></span>
           </div>
           <button type="button" id="swap-toggle" class="btn soft" aria-controls="day-content"></button>
@@ -451,7 +451,7 @@
   <section id="panel-weather" class="panel">
     <div class="card card-pad">
       <h2 class="card-title">札幌备选</h2>
-      <p class="card-lead">不是周六的必走行程。按体力和天气选，不用补打卡。</p>
+      <p class="card-lead">市区休息日或下雪时可选。按体力和天气选，不用补打卡。</p>
       <div class="option-list">
         <details>
           <summary>视野好 · JR Tower T38</summary>
@@ -542,7 +542,7 @@
         <div class="b-row"><span>日本交通<small>1/21 机场车票 · JR 四日券 · 巴士</small></span><span>¥1,350</span></div>
         <div class="b-row"><span>深港跨境交通<small>永东往返 · 打车</small></span><span>¥400</span></div>
         <div class="b-row"><span>餐饮及甜品<small>双人 5 天</small></span><span>¥3,200</span></div>
-        <div class="b-row"><span>门票<small>旧邮船 · 天狗山或 AOAO</small></span><span>¥507</span></div>
+        <div class="b-row"><span>门票<small>旧邮船（可选） · 天狗山 / AOAO</small></span><span>¥507</span></div>
         <div class="b-row"><span>基础小计</span><strong>¥16,200</strong></div>
       </div>
       <p style="margin:10px 0 0;font-size:12px;color:var(--muted);">* 不含古着/相机/伴手礼购物，未扣除香港离境税潜在退税（HKD 400 ≈ ¥341）。</p>
@@ -602,16 +602,53 @@ const DAYS_BASE = {
     driver: ['ホテルフォルツァ札幌駅前', '北海道札幌市中央区北3条西2丁目1-1'],
     extraLink: ['新千岁国内楼图', 'https://www.hokkaido-airports.com/ja/new-chitose/assets/pages/floormap/pdf/en_dom.pdf']
   },
-  d2: {
+  d2_main: {
     num: 'D2', date: '1/22 五',
+    img: './assets/sapporo_date.jpg',
+    photoAlt: '札幌冬日街景',
+    badge: '札幌慢逛',
+    title: '札幌慢逛 · 补觉与夜游',
+    lead: '前一晚凌晨出发，今天睡到自然醒。买齐保暖装备，明天再去美瑛。',
+    steps: [
+      ['13:00前', 'Forza 周边早午饭', '大丸或酒店附近找家咖啡店。'],
+      ['午后', '赤砖露台 Montbell（按需）', '酒店附近先补齐防风外层、羽绒和保暖配件，不必为买衣服安排跨城购物。'],
+      ['下午', '甜品·古着·中古相机（任选 1–2 项）', '帕菲佐藤排队太久就换六花亭；三越 7F Camera Collection 或狸小路 7 丁目 BIG TIME。累了回酒店。'],
+      ['18:30–19:00', '晚饭后 AOAO 夜游＋帕菲（可选）', '17:00 后入场套票 2,500 日元/人，4F 入口购买；6F 季节帕菲每日限量、21:30 最后点单。20:30 左右回 Forza 泡澡。']
+    ],
+    map: 'https://www.google.com/maps/search/?api=1&query=BIG+TIME+Sapporo+Tanukikoji',
+    driver: ['BIG TIME 札幌（狸小路7丁目）', '北海道札幌市中央区南2条西7丁目'],
+    extraMaps: [['Montbell 赤砖露台', 'https://www.google.com/maps/search/?api=1&query=Montbell+Sapporo+Akarenga+Terrace'], ['AOAO 水族馆', 'https://www.google.com/maps/search/?api=1&query=AOAO+Sapporo']],
+    extraLink: ['AOAO 夜游套票官方详情', 'https://aoao-sapporo.blue/all/41623/'],
+    backup: '若不想夜游，下午可逛 SCARTS 免费展、吃甜品，或早点回酒店休息。丰平峡温泉仅整日替换，不叠加。'
+  },
+  d2_onsen: {
+    num: 'D2', date: '1/22 五',
+    img: './assets/onsen.jpg?v=3',
+    photoAlt: '丰平峡温泉',
+    badge: '整块替换方案',
+    title: '整块替换：丰平峡雪中露天温泉',
+    lead: '替换札幌市区行程。河童号往返先确认预约。',
+    steps: [
+      ['09:30', '自然醒 · 札幌站附近吃早午餐', '河童号往返需预约，可查 3,500 日元/人往返+入浴网购套票。'],
+      ['10:30', '河童号巴士出发前往丰平峡', '车程约 75 分；暴雪停运则切回市区留白日。'],
+      ['12:00', '现烤印度咖喱馕 + 雪地露天温泉', '单买入浴票 1,300 日元/人，露天浴池男女分开。'],
+      ['15:15', '乘河童号返程 → 约 16:30 回市区', '晚上轻松吃饭，备齐次日看雪装备。']
+    ],
+    map: 'https://www.google.com/maps/search/?api=1&query=Hoheikyo+Onsen',
+    driver: ['豊平峡温泉', '北海道札幌市南区定山渓608-2'],
+    extraLink: ['河童号套票', 'https://www.jotetsu.co.jp/bus/busplan/'],
+    backup: '丰平峡单买入浴 1,300 日元/人；如确认去，提前查好河童号预约与退改期限，也可考虑 3,500 日元/人往返+入浴套票。'
+  },
+  d3: {
+    num: 'D3', date: '1/23 六',
     img: './assets/shirahige.jpg',
     photoAlt: '美瑛白须瀑布',
     badge: '雪景主线',
     title: '美瑛 · 白须瀑布',
-    lead: '青池、旭川晚饭可跳过。',
+    lead: '白须瀑布优先。周末巴士提前排队，青池及旭川晚饭可跳过。',
     quickCard: [
       ['去程站牌', '13:45 美瑛站前南侧 → 14:11 白金温泉。提前排队。'],
-      ['回程①（顺）', '15:46 白金温泉 → 16:14 美瑛 → 16:28 JR → 17:01 旭川。19:00 返札幌。'],
+      ['回程①（顺）', '15:46 白金温泉 → 16:14 美瑛 → 16:28 JR → 17:01 旭川。推荐订 20:00 返札幌，从容吃晚饭。'],
       ['回程②（慢）', '赶不上就坐 17:39 JR → 18:19 旭川。20:00 返札幌。'],
       ['满载／停运', '39／42 不可预约。去程满载且接不上往返，改在美瑛或旭川玩。回程满载先查下一班；接不上 JR，请附近旅馆前台帮叫车回美瑛站，不沿雪路走。']
     ],
@@ -629,61 +666,24 @@ const DAYS_BASE = {
     transitLink: ['道北巴士公告', 'https://www.biei-hokkaido.jp/en/26910'],
     driver: ['白ひげの滝（白金温泉）', '北海道上川郡美瑛町白金'],
     extraLink: ['白须瀑布官网', 'https://www.biei-hokkaido.jp/ja/facility/shirahige-waterfalls'],
-    backup: '旭川站「南口」看雪地、「北口」看灯和吃梅光轩，去回别走反；大黑屋烤羊肉仅时间充裕且特别想吃时备选，不拿排队赌火车。'
+    backup: '如周六天气不佳，可与周日小樽互换；先核对 JR 指定席与巴士。旭川站「南口」看雪地、「北口」看灯和吃梅光轩，去回别走反；大黑屋烤羊肉仅时间充裕且特别想吃时备选，不拿排队赌火车。'
   },
-  d3: {
-    num: 'D3', date: '1/23 六',
+  d4: {
+    num: 'D4', date: '1/24 日',
     img: './assets/otaru.jpg',
     photoAlt: '冬天的小樽运河',
     badge: '北运河散步',
     title: '小樽 · 北运河散步',
-    lead: '上午从小樽站进，下午看旧邮船。傍晚二选一。',
+    lead: '上午从小樽站进，北运河慢逛，下午旧邮船可选，傍晚夜景二选一。',
     steps: [
-      ['10:00', '搭 JR 到小樽站', '不是南小樽站。逛都通商店街，11:15 去车站旁「籔半」吃热鲱鱼荞麦面（周六不预约，队太长立刻换附近店）。'],
+      ['10:00', '搭 JR 到小樽站', '不是南小樽站。逛都通商店街，11:15 去车站旁「籔半」吃热鲱鱼荞麦面（队太长就换附近店）。'],
       ['12:40', '沿北运河散步', '从中央通走到中央桥，向北沿运河到运河公园。'],
-      ['13:40', '旧日本邮船小樽支店', '先看木柱与二楼墙纸；14:00–15:30 金唐革纸压箔免预约，成人入馆费 300 日元。'],
+      ['下午', '旧日本邮船小樽支店（可选）', '看看历史建筑和二楼金唐革纸墙面，成人入馆费 300 日元。不赶活动，累了就去咖啡店休息。'],
     ],
     map: 'https://www.google.com/maps/search/?api=1&query=Former+NYK+Otaru+Branch',
     driver: ['旧日本郵船株式会社小樽支店', '北海道小樽市色内3丁目7-8'],
     extraLink: ['北运河官方地图', 'https://www.city.otaru.lg.jp/docs/2020100900923/file_contents/R8kitaunga.pdf'],
-    extraMaps: [['1/23 金箔活动官方公告', 'https://otaru.gr.jp/event/nipponyuusenn20270123-kinnkarakarakami']],
     evening: true
-  },
-  d4_main: {
-    num: 'D4', date: '1/24 日',
-    img: './assets/sapporo_date.jpg',
-    photoAlt: '札幌冬日街景',
-    badge: '札幌慢逛',
-    title: '上午留白 · 下午随心挑 1–2 个逛',
-    lead: '上午在 Forza 附近吃早午饭；下午选 1–2 项。',
-    steps: [
-      ['13:00前', 'Forza 周边早午饭', '大丸或酒店附近找家咖啡店。'],
-      ['备选①', '甜品：帕菲佐藤（排太久换六花亭本店）', '海盐焦糖开心果帕菲不预约；队太长立刻换六花亭 300 日元雪こん芝士夹心。'],
-      ['备选②', '逛店：三越 7F 中古相机 / 狸小路 7 丁目 BIG TIME', 'Camera Collection（10:00–19:00）；BIG TIME 三层古着（11:30–21:30）。'],
-      ['备选③', '展览/夜游：下午 SCARTS（19:00闭）或晚间 AOAO', '都是可选项，逛累了随时停下吃喝或回酒店附近吃晚饭。']
-    ],
-    map: 'https://www.google.com/maps/search/?api=1&query=BIG+TIME+Sapporo+Tanukikoji',
-    driver: ['BIG TIME 札幌（狸小路7丁目）', '北海道札幌市中央区南2条西7丁目'],
-    extraLink: ['SCARTS 展讯', 'https://siaf.jp/en/2027/venue/scarts/'],
-    backup: '想泡汤可用上方按钮切换，不与市区行程叠加。'
-  },
-  d4_onsen: {
-    num: 'D4', date: '1/24 日',
-    img: './assets/onsen.jpg?v=3',
-    photoAlt: '丰平峡温泉',
-    badge: '整块替换方案',
-    title: '整块替换：丰平峡雪中露天温泉',
-    lead: '替换札幌市区行程。河童号往返先确认预约。',
-    steps: [
-      ['09:30', '自然醒 · 札幌站附近吃早午餐', '河童号往返需预约，可查 3,500 日元/人往返+入浴网购套票。'],
-      ['10:30', '河童号巴士出发前往丰平峡', '车程约 75 分；暴雪停运则切回市区留白日。'],
-      ['12:00', '现烤印度咖喱馕 + 雪地露天温泉', '单买入浴票 1,300 日元/人，露天浴池男女分开。'],
-      ['15:15', '乘河童号返程 → 约 16:30 回市区', '晚上轻松吃顿晚饭，收拾行李。']
-    ],
-    map: 'https://www.google.com/maps/search/?api=1&query=Hoheikyo+Onsen',
-    driver: ['豊平峡温泉', '北海道札幌市南区定山渓608-2'],
-    extraLink: ['河童号套票', 'https://www.jotetsu.co.jp/bus/busplan/'],
-    backup: '丰平峡单买入浴 1,300 日元/人；如确认去，提前查好河童号预约与退改期限，也可考虑 3,500 日元/人往返+入浴套票。'
   },
   d5: {
     num: 'D5', date: '1/25 一',
@@ -731,10 +731,10 @@ const TAXI_CARDS = [
 ];
 
 const CHECKLIST = [
-  ['把关键车次与站点存成离线截图', 'D1永东、D2美瑛去回两班车、D5返程口岸兜底'],
+  ['把关键车次与站点存成离线截图', 'D1永东、D3美瑛去回两班车、D5返程口岸兜底'],
   ['永东去程大巴订单核对', '以实际出票站点和班次为准，留足值机余量'],
   ['港航网上值机（起飞前 48h）', '最晚 07:00 前完成，T2 Q 区 07:30 截载'],
-  ['1/21 机场单买 + 1/22–25 JR 四日券', '临行复核 1/22 09:00 去程与 19:00/20:00 回程指定席'],
+  ['1/21 机场单买 + 1/22–25 JR 四日券', '临行复核 1/23 09:00 去程与 20:00 回程指定席；若已订 1/22 则改签'],
   ['Visit Japan Web 提前填报', '截屏保存入境与海关二维码'],
   ['防滑雪地靴 + 便携冰爪', '美瑛蓝河桥与小樽坡道必备'],
   ['帽子、防水手套、围巾、暖宝宝', '蓝河桥风大，拍照护手很重要'],
@@ -742,14 +742,14 @@ const CHECKLIST = [
   ['日本 eSIM / 流量卡 + 充电宝', '低温掉电快，随身带充电宝']
 ];
 
-const DAY_LABELS = ['抵达', '美瑛', '小樽', '札幌', '返程'];
+const DAY_LABELS = ['抵达', '札幌', '美瑛', '小樽', '返程'];
 const readSaved = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
 const writeSaved = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
 const get = (id) => document.getElementById(id);
 const isHomeScreenApp = navigator.standalone === true ||
   (typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches);
 document.documentElement.classList.toggle('home-screen-app', isHomeScreenApp);
-let useOnsen = readSaved('hk27_d4_onsen') === '1';
+let useOnsen = readSaved('hk27_d2_onsen') === '1';
 let activeDay = 0;
 let activeTab = 'plan';
 let checked = [];
@@ -763,7 +763,7 @@ const swapButton = get('swap-toggle');
 const driverDialog = get('driver-modal');
 
 function getDays() {
-  return [DAYS_BASE.d1, DAYS_BASE.d2, DAYS_BASE.d3, useOnsen ? DAYS_BASE.d4_onsen : DAYS_BASE.d4_main, DAYS_BASE.d5];
+  return [DAYS_BASE.d1, useOnsen ? DAYS_BASE.d2_onsen : DAYS_BASE.d2_main, DAYS_BASE.d3, DAYS_BASE.d4, DAYS_BASE.d5];
 }
 dayPills.innerHTML = getDays().map((d, i) => `
   <button type="button" class="day-pill" data-day="${i}" aria-controls="day-content" aria-label="${d.date} ${DAY_LABELS[i]}">
@@ -772,7 +772,7 @@ dayPills.innerHTML = getDays().map((d, i) => `
 
 function renderDays() {
   const cur = getDays()[activeDay];
-  get('swap-bar').hidden = activeDay !== 3;
+  get('swap-bar').hidden = activeDay !== 1;
   swapButton.textContent = useOnsen ? '切回市区' : '改去温泉';
   get('swap-desc').textContent = useOnsen ? '丰平峡温泉' : '札幌市区';
   dayPills.querySelectorAll('button').forEach((button, i) => {
@@ -819,7 +819,7 @@ function renderDays() {
   get('day-driver').addEventListener('click', () => showDriver(...cur.driver));
   if (cur.evening) bindOtaruEvening();
   get('copy-connection')?.addEventListener('click', () => copyText(
-    ['1/22 美瑛换乘 · 日本时间', ...cur.quickCard.map(q => q.join('：'))].join('\n'),
+    ['1/23 美瑛换乘 · 日本时间', ...cur.quickCard.map(q => q.join('：'))].join('\n'),
     '已复制美瑛换乘卡', () => {
       const manual = get('connection-manual');
       manual.hidden = false;
@@ -839,15 +839,15 @@ dayPills.addEventListener('click', event => pickDay(event, false));
 get('day-pager').addEventListener('click', event => pickDay(event, true));
 swapButton.addEventListener('click', () => {
   useOnsen = !useOnsen;
-  writeSaved('hk27_d4_onsen', useOnsen ? '1' : '0');
+  writeSaved('hk27_d2_onsen', useOnsen ? '1' : '0');
   renderDays();
-  showToast(useOnsen ? '周日：丰平峡温泉' : '周日：札幌市区');
+  showToast(useOnsen ? '周五：丰平峡温泉' : '周五：札幌市区');
 });
 
 let eveningChoice = 'canal';
 function renderOtaruEvening() {
   return `<section class="quick-card evening-card" aria-labelledby="evening-title">
-    <h3 id="evening-title">周六 15:30 后 · 夜景二选一</h3>
+    <h3 id="evening-title">周日 15:30 后 · 夜景二选一</h3>
     <div class="evening-options" role="group" aria-label="小樽夜景">
       <button type="button" class="btn" data-evening="canal" aria-controls="evening-detail">蓝运河</button>
       <button type="button" class="btn" data-evening="sat" aria-controls="evening-detail">天狗山</button>
