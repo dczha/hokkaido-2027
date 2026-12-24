@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'hokkaido-2027-';
-const CACHE_NAME = CACHE_PREFIX + 'v26';
+const CACHE_NAME = CACHE_PREFIX + 'v27';
 const ASSETS = [
   './',
   './index.html',
@@ -14,7 +14,12 @@ const OPTIONAL_ASSETS = [
   './assets/shirahige.jpg',
   './assets/otaru.jpg',
   './assets/sapporo_date.jpg',
-  './assets/onsen.jpg?v=3'
+  './assets/onsen.jpg?v=3',
+  './assets/handbook-curry.jpg',
+  './assets/handbook-blue-canal.jpg',
+  './assets/handbook-shirahige.jpg',
+  './assets/handbook-issin.jpg',
+  './assets/handbook-yusen.jpg'
 ];
 
 self.addEventListener('install', (event) => {
