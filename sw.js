@@ -1,11 +1,13 @@
 const CACHE_PREFIX = 'hokkaido-2027-';
-const CACHE_NAME = CACHE_PREFIX + 'v24';
+const CACHE_NAME = CACHE_PREFIX + 'v25';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './vendor/leaflet.js',
+  './vendor/leaflet.css'
 ];
 const OPTIONAL_ASSETS = [
   './assets/hero.jpg',
