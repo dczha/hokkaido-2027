@@ -10,6 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./vendor/leaflet.css" />
   <style>
     :root {
       --bg: #F6F8FA;
@@ -121,6 +122,15 @@
       margin-bottom: 8px;
     }
     .card-title { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.2px; }
+    .route-map-card{background:#f7fbfe;border:1px solid #d3e8f5;margin:14px 0;padding:12px;border-radius:15px;}
+    .route-map-card summary strong{font-size:15px;color:var(--ink)} .route-map-card summary small{display:block;font-weight:400;color:var(--sub);font-size:11.5px;line-height:1.4;margin-top:3px;}
+    .route-map-card summary{gap:10px}.route-map-card summary:after{flex-shrink:0} .route-map-body{margin-top:10px;}
+    .route-map-controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.route-map-controls .btn{min-height:36px;padding:6px 10px;}
+    #route-map-canvas{height:clamp(260px,39vh,380px);border-radius:12px;overflow:hidden;isolation:isolate;z-index:0;background-color:#eaf1f2;background-image:linear-gradient(#dce6e8 1px,transparent 1px),linear-gradient(90deg,#dce6e8 1px,transparent 1px);background-size:28px 28px;}
+    .leaflet-container .leaflet-control-attribution{font-size:9px}.leaflet-container a{color:#075985;}.route-map-icon span{display:grid;place-items:center;width:30px;height:30px;background:#152e48;border:2px solid white;border-radius:50%;box-shadow:0 2px 6px #15304766;color:white;font-size:12px;font-weight:750;}.route-map-icon:focus-visible{outline:2px solid #0284c7;outline-offset:2px;}
+    .route-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 0 3px;font-size:11px;color:var(--sub)}.route-legend span{display:flex;align-items:center;gap:5px}.route-legend i{height:4px;width:16px;border-radius:4px;}
+    .route-note{font-size:11px;color:#64748b;margin:6px 0;line-height:1.5}.route-stops{max-height:210px;overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:9px;}
+    .route-stop{display:flex;align-items:center;gap:6px;border-bottom:1px solid #e5edf3;padding:5px 1px;}.route-stop:last-child{border-bottom:0}.route-stop-select{display:flex;align-items:center;gap:8px;min-width:0;flex:1;text-align:left;padding:5px 0;min-height:44px;}.route-stop-select strong{display:block;font-size:12px;font-weight:700;}.route-stop-select small{display:block;font-size:10.5px;color:var(--sub);line-height:1.4;}.route-number{height:22px;width:22px;flex:none;display:grid;place-items:center;border-radius:50%;color:#fff;font-weight:700;font-size:11px;}.route-nav{white-space:nowrap;font-size:11.5px;font-weight:600;padding:10px 2px;}
     .card-lead { margin: 0 0 12px; font-size: 13.5px; color: var(--sub); }
 
     .timeline { display: flex; flex-direction: column; gap: 12px; }
@@ -625,6 +635,7 @@
   </div>
 </dialog>
 
+<script src="./vendor/leaflet.js"></script>
 <script>
 const DAYS_BASE = {
   d1: {
@@ -823,7 +834,134 @@ dayPills.innerHTML = getDays().map((d, i) => `
     <span class="d-num">${DAY_LABELS[i]}</span><span class="d-date">${d.date}</span>
   </button>`).join('');
 
+
+const ROUTE_POI = {
+  cts:['新千岁机场 JR站',42.787808,141.680869,'新千歳空港駅'],
+  sap:['札幌站',43.068656,141.350787,'札幌駅'],
+  hotel:['Forza 酒店',43.065436,141.352891,'ホテルフォルツァ札幌駅前'],
+  curry:['しゃば蔵 汤咖喱',43.062189,141.351172,'スープカレー しゃば蔵 札幌'],
+  mont:['Montbell 赤砖露台',43.06401,141.35092,'モンベル 札幌赤れんが テラス店'],
+  scarts:['SCARTS 艺术展',43.062976,141.355968,'札幌市民交流プラザ SCARTS'],
+  sato:['帕菲佐藤',43.059210,141.355358,'パフェ 珈琲 酒 佐藤本店 木NINARUビル'],
+  vintage:['moonrise / om 二号店',43.056069,141.346448,'moonrise 札幌'],
+  aoao:['AOAO 水族馆',43.057763,141.353577,'AOAO SAPPORO'],
+  asah:['旭川站',43.762750,142.357926,'旭川駅'],
+  biei:['美瑛站',43.590960,142.461225,'美瑛駅'],
+  white:['白金温泉站（附近）',43.473056,142.642778,'白金温泉 道北バス停 美瑛町'],
+  falls:['白须瀑布',43.474583,142.639187,'白ひげの滝 美瑛'],
+  baiko:['梅光轩本店',43.766412,142.360447,'梅光軒 旭川本店'],
+  otaru:['小樽站',43.197453,140.994102,'小樽駅'],
+  issin:['漁師飯し 一心',43.208804,140.994708,'漁師飯し 一心 小樽市豊川町2-4'],
+  yusen:['旧日本邮船小樽支店',43.207296,140.998299,'旧日本郵船株式会社小樽支店'],
+  stained:['彩绘玻璃美术馆',43.198125,141.002286,'小樽芸術村 ステンドグラス美術館'],
+  letao:['LeTAO 运河 Plaza（附近）',43.199645,141.000519,'ルタオ運河プラザ店 小樽'],
+  chuo:['中央桥',43.200024,141.001540,'中央橋 小樽運河'],
+  asakusa:['浅草桥 · 蓝运河',43.19777,141.00305,'浅草橋 小樽運河'],
+  tenguBase:['天狗山缆车山脚',43.177937,140.975161,'天狗山ロープウェイ山麓駅'],
+  tengu:['天狗山山顶',43.171959,140.972103,'天狗山ロープウェイ山頂駅'],
+  hoheikyo:['丰平峡温泉',42.949643,141.156150,'豊平峡温泉']
+};
+// WGS84: public OSM geocoding, venue maps and tourism coordinates.
+// Map lines connect itinerary waypoints, not precise railway tracks or surveyed footpaths.
+const ROUTE_TYPES = {rail:['JR','#1976b9','transit'],bus:['巴士','#d97706','transit'],walk:['步行 / 地下通道','#07856e','walking'],taxi:['的士','#8057a6','driving'],rope:['缆车','#8057a6','transit']};
+const ROUTE_DATA = {
+ d1:{caption:'日本段 · 新千岁 → 札幌酒店 → 晚餐',focus:['sap','hotel','curry'],focusName:'札幌市区',legs:[
+  ['cts','14:20 抵达，国际线→国内线B1',''],['sap','JR 快速 Airport · 约37分钟','rail'],['hotel','入住 Forza','walk'],['curry','晚餐 · 预约优先','walk'],['hotel','回酒店休息','walk']]},
+ d2:{caption:'札幌市区 · 艺术、甜品、古着、夜游',focusName:'市区路线',legs:[
+  ['hotel','自然醒 · 酒店周边早午饭',''],['mont','需补装备才去','walk'],['scarts','免费艺术节 · 主线可选','walk'],['sato','下午甜品（可选）','walk'],['vintage','古着或买手店 · 可选','walk'],['aoao','18:30–19:00 夜游','walk'],['hotel','20:30左右回酒店','walk']]},
+ d2onsen:{caption:'温泉替代路线 · 往返预约',focusName:'温泉',legs:[
+  ['hotel','出发',''],['sap','10:30 河童号','walk'],['hoheikyo','11:49 到达，15:15 返程','bus'],['sap','约16:34 到札幌','bus'],['hotel','回酒店','walk']]},
+ d3:{caption:'札幌 → 旭川 → 美瑛 → 白金温泉 → 旭川 → 札幌',focus:['biei','white','falls'],focusName:'美瑛细节',legs:[
+  ['hotel','早上出发',''],['sap','09:00 Kamui 7','walk'],['asah','10:25 抵达；11:33 普通车','rail'],['biei','12:07 抵达；13:45 42路','rail'],['white','14:11 到站；16:32 回程主线','bus'],['falls','白须瀑布 · 步行约3分钟','walk'],['white','16:10前排队，不等点灯','walk'],['biei','17:00 抵达；17:39 JR','bus'],['asah','18:19抵达','rail'],['baiko','18:30 拉面，不排长队','walk'],['asah','19:40前回站，20:00 Kamui 42','walk'],['sap','21:25抵达','rail'],['hotel','回酒店','walk']]},
+ d4:{caption:'札幌 → 小樽 · 海鲜早餐、北运河、艺术和夜景',focus:['otaru','issin','yusen','stained','letao','chuo','asakusa'],focusName:'小樽市区',legs:[
+  ['hotel','出发',''],['sap','09:33 快速','walk'],['otaru','10:07 抵达','rail'],['issin','约10:45 海鲜早午餐','taxi'],['yusen','北运河 · 建筑任选','walk'],['stained','14:30 彩窗','walk'],['letao','15:30 甜品','walk'],['chuo','蓝运河 · 中央桥','walk'],['asakusa','走到浅草桥','walk'],['otaru','返回车站','walk'],['sap','18:00或18:30快速','rail'],['hotel','酒店周边晚餐','walk']]},
+ d4tengu:{caption:'札幌 → 小樽 · 天狗山替换蓝运河',focus:['otaru','issin','yusen','stained','letao','tenguBase','tengu'],focusName:'小樽市区',legs:[
+  ['hotel','出发',''],['sap','09:33 快速','walk'],['otaru','10:07 抵达','rail'],['issin','海鲜早午餐','taxi'],['yusen','北运河 · 建筑任选','walk'],['stained','彩窗','walk'],['letao','甜品','walk'],['tenguBase','9路巴士，确认运行','bus'],['tengu','仅晴朗、人少时选择','rope'],['tenguBase','返回山脚','rope'],['otaru','9路回小樽站','bus'],['sap','按实际缆车与JR时间返程','rail'],['hotel','回酒店','walk']]},
+ d5:{caption:'日本段 · 酒店 → 札幌站 → 新千岁机场',focus:['sap','hotel'],focusName:'札幌市区',legs:[
+  ['hotel','10:15 退房',''],['sap','10:45 前到站 · 11:00 JR','walk'],['cts','11:37机场站 · 12:00前国际线3F','rail']]}
+};
+let routeMapInstance = null;
+let routeMapOpen = false;
+function currentRoute() {
+  return ROUTE_DATA[activeDay===1 && useOnsen?'d2onsen':activeDay===3 && eveningChoice==='sat'?'d4tengu':'d'+(activeDay+1)];
+}
+function routeMapsLink(key) {
+  return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(ROUTE_POI[key][3]);
+}
+function routeDirLink(from,to,mode){
+  return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(ROUTE_POI[from][3])+'&destination='+encodeURIComponent(ROUTE_POI[to][3])+'&travelmode='+ROUTE_TYPES[mode][2];
+}
+function routeCardHTML() {
+  const d=currentRoute();
+  return '<details class="route-map-card" id="route-map-card"'+(routeMapOpen?' open':'')+'><summary><span><strong>🗺️ 当日路线地图</strong><small>'+d.caption+'</small></span></summary><div class="route-map-body"><div class="route-map-controls"><button class="btn" type="button" id="map-all">当日全程</button>'+(d.focus?'<button class="btn" type="button" id="map-focus">'+d.focusName+'</button>':'')+'</div><div id="route-map-canvas" role="region" aria-label="当日可交互路线地图"></div><div class="route-legend">'+Object.keys(ROUTE_TYPES).filter(t=>d.legs.some(l=>l[2]===t)).map(t=>'<span><i style="background:'+ROUTE_TYPES[t][1]+'"></i>'+ROUTE_TYPES[t][0]+'</span>').join('')+'</div><p class="route-note" id="route-note">路线为规划顺序示意，点位近似；实时道路和步行路线请点「导航」。联网显示地图底图，离线保留线路与清单。</p><div class="route-stops">'+d.legs.map((leg,i)=>'<div class="route-stop"><button type="button" class="route-stop-select" data-route-index="'+i+'"><span class="route-number" style="background:'+(leg[2]?ROUTE_TYPES[leg[2]][1]:'#334155')+'">'+(i+1)+'</span><span><strong>'+ROUTE_POI[leg[0]][0]+'</strong><small>'+leg[1]+(leg[2]?' · '+ROUTE_TYPES[leg[2]][0]:'')+'</small></span></button><a class="route-nav" href="'+(i>0?routeDirLink(d.legs[i-1][0],leg[0],leg[2]):routeMapsLink(leg[0]))+'" target="_blank" rel="noopener">导航 ↗</a></div>').join('')+'</div></div></details>';
+}
+function destroyRouteMap() {
+  if(routeMapInstance){ routeMapInstance.remove(); routeMapInstance=null; }
+}
+function bindRouteMap() {
+  const card=get('route-map-card');
+  if(!card)return;
+  const btns=[...card.querySelectorAll('[data-route-index]')];
+  let markers={}, data=currentRoute();
+  const allKeys=[...new Set(data.legs.map(x=>x[0]))];
+  const coords=k=>ROUTE_POI[k].slice(1,3);
+  const fit=keys=>{
+    if(!routeMapInstance)return;
+    routeMapInstance.invalidateSize();
+    routeMapInstance.fitBounds(keys.map(coords),{padding:[34,34],maxZoom:16,animate:false});
+  };
+  const start=()=>{
+    if(!card.open || !card.isConnected || routeMapInstance)return;
+    if(!window.L){
+      get('route-map-canvas').textContent='地图组件未载入；下方站点导航仍可使用。';
+      return;
+    }
+    let map=routeMapInstance=L.map('route-map-canvas',{scrollWheelZoom:false,zoomControl:true,attributionControl:true,preferCanvas:false,minZoom:5,maxZoom:18});
+    map.attributionControl.setPrefix('Leaflet');
+    if(navigator.onLine!==false){
+      const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,keepBuffer:1,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'});
+      tiles.on('tileerror',()=>{const note=get('route-note');if(note)note.textContent='底图部分未加载，路线点位与清单仍可看。线条为规划示意；请用「导航」核实际路线。';});
+      tiles.addTo(map);
+    }else{ map.attributionControl.addAttribution('&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'); }
+    data.legs.forEach((leg,i)=>{
+      if(i===0)return;
+      const prev=data.legs[i-1],color=ROUTE_TYPES[leg[2]][1];
+      const pts=[coords(prev[0]),coords(leg[0])];
+      L.polyline(pts,{color:'#fff',weight:8,opacity:.85,interactive:false}).addTo(map);
+      L.polyline(pts,{color,weight:4,opacity:.88,dashArray:leg[2]==='walk'?'5 6':null,interactive:false}).addTo(map);
+    });
+    allKeys.forEach(key=>{
+      const i=data.legs.findIndex(l=>l[0]===key),leg=data.legs[i],p=ROUTE_POI[key];
+      const marker=L.marker(coords(key),{title:p[0],alt:p[0],icon:L.divIcon({className:'route-map-icon',html:'<span>'+String(i+1)+'</span>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-15]})}).addTo(map);
+      marker.bindPopup('<strong>'+p[0]+'</strong><br>'+leg[1]+'<br><a href="'+routeMapsLink(key)+'" target="_blank" rel="noopener">Google Maps 地点 ↗</a>');
+      markers[key]=marker;
+    });
+    L.control.scale({imperial:false,position:'bottomleft'}).addTo(map);
+    fit(activeDay===3?data.focus:allKeys);
+  };
+  card.addEventListener('toggle',()=>{
+    if(!card.isConnected)return;
+    routeMapOpen=card.open;
+    if(card.open){ requestAnimationFrame(()=>{if(card.isConnected&&card.open){start();if(routeMapInstance)routeMapInstance.invalidateSize();}}); }
+  });
+  get('map-all').onclick=()=>fit(allKeys);
+  const f=get('map-focus');if(f)f.onclick=()=>fit(data.focus);
+  btns.forEach(btn=>btn.onclick=()=>{
+    if(!routeMapInstance){window.open(routeMapsLink(data.legs[Number(btn.dataset.routeIndex)][0]),'_blank','noopener');return;}
+    const key=data.legs[Number(btn.dataset.routeIndex)][0];
+    routeMapInstance.setView(coords(key),Math.max(routeMapInstance.getZoom(),15),{animate:false});
+    markers[key]?.openPopup();
+  });
+  if(card.open)requestAnimationFrame(()=>{if(card.isConnected)start()});
+}
+function refreshRouteMapCard(){
+  const old=get('route-map-card');
+  if(old){routeMapOpen=old.open;destroyRouteMap();old.outerHTML=routeCardHTML();bindRouteMap();}
+}
+
 function renderDays() {
+  if(get("route-map-card")) routeMapOpen=get("route-map-card").open;
+  destroyRouteMap();
   const cur = getDays()[activeDay];
   get('swap-bar').hidden = activeDay !== 1;
   swapButton.textContent = useOnsen ? '切回市区' : '改去温泉';
@@ -854,6 +992,7 @@ function renderDays() {
             <div class="actions">${links}</div>
             <details><summary>满载或停运怎么办</summary><div class="transit-note">${cur.quickCard[3][1]} <a href="${cur.transitLink[1]}" target="_blank" rel="noopener">${cur.transitLink[0]} ↗</a></div></details>
           </section>` : ''}
+        ${routeCardHTML()}
         <div class="timeline">
           ${cur.steps.map(([time, title, detail]) => `
             <div class="step"><div class="step-time">${time}</div>
@@ -869,6 +1008,7 @@ function renderDays() {
         ${cur.backup ? `<details><summary>备选与避坑</summary><div class="details-body"><p>${cur.backup}</p></div></details>` : ''}
       </div>
     </article>`;
+  bindRouteMap();
   get('day-driver').addEventListener('click', () => showDriver(...cur.driver));
   if (cur.evening) bindOtaruEvening();
   get('copy-connection')?.addEventListener('click', () => copyText(
@@ -919,7 +1059,7 @@ function bindOtaruEvening() {
         <a class="btn" target="_blank" rel="noopener" href="${w.link[1]}">${w.link[0]} ↗</a>
       </div>`;
   };
-  btns.forEach(btn => btn.addEventListener('click', () => { eveningChoice = btn.dataset.evening; paint(); }));
+  btns.forEach(btn => btn.addEventListener('click', () => { eveningChoice = btn.dataset.evening; paint(); refreshRouteMapCard(); }));
   paint();
 }
 get('open-d5').addEventListener('click', () => selectDay(4, true));
@@ -974,6 +1114,7 @@ function setTab(tab) {
     else b.removeAttribute('aria-current');
   });
   panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+  if(tab==='plan' && routeMapInstance)requestAnimationFrame(()=>routeMapInstance?.invalidateSize());
 }
 function routeTo(hash) {
   if (location.hash !== '#' + hash) history.pushState(null, '', '#' + hash);
